@@ -29,7 +29,6 @@ CST = timezone(timedelta(hours=8))
 MANIFEST = json.load(open("manifest.json", encoding="utf-8"))
 STATE_PATH = "state.json"
 BLOCK_BATCH = 50  # 实测 100 会报 field validation failed
-SLEEP = 0.12
 
 
 def log(msg):
@@ -156,6 +155,9 @@ class Feishu:
         self.token_exp = 0
         self.session = requests.Session()
         self._lock = threading.Lock()
+        self._rate_lock = threading.Lock()
+        self._interval = 1.0 / float(os.environ.get("SYNC_RPS", "5"))
+        self._next_slot = 0.0
         self._children = {}   # parent_token -> {title: node}
         self.fresh = set()    # 本次运行新建的节点，文档是空的，不用清
 
@@ -170,10 +172,20 @@ class Feishu:
         self.token = body["tenant_access_token"]
         self.token_exp = time.time() + body.get("expire", 7200) - 300
 
+    def _throttle(self):
+        """全局限速：所有线程共用一个发车间隔，避免撞频率限制。"""
+        with self._rate_lock:
+            now = time.time()
+            wait = self._next_slot - now
+            if wait > 0:
+                time.sleep(wait)
+            self._next_slot = max(time.time(), self._next_slot) + self._interval
+
     def call(self, method, path, **kw):
-        for attempt in range(5):
+        for attempt in range(6):
             if not self.token or time.time() > self.token_exp:
                 self._refresh()
+            self._throttle()
             headers = {"Authorization": "Bearer " + self.token}
             headers.update(kw.pop("headers", {}))
             r = self.session.request(method, API + path, headers=headers, timeout=60, **kw)
@@ -181,12 +193,15 @@ class Feishu:
                 time.sleep(2 * (attempt + 1))
                 continue
             body = r.json() if r.content else {}
-            if body.get("code") in (99991663, 99991664, 99991668):  # token 失效
+            code = body.get("code")
+            if code in (99991663, 99991664, 99991668):  # token 失效
                 self.token = None
                 continue
-            if body.get("code") != 0:
-                raise RuntimeError(f"{method} {path} 失败: {body.get('code')} {body.get('msg')}")
-            time.sleep(SLEEP)
+            if code == 99991400:  # 频率限制，退避重试
+                time.sleep(3 * (attempt + 1))
+                continue
+            if code != 0:
+                raise RuntimeError(f"{method} {path} 失败: {code} {body.get('msg')}")
             return body.get("data", {})
         raise RuntimeError(f"{method} {path} 重试超限")
 
