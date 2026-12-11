@@ -2012,6 +2012,34 @@
       },
       "node_token": "P7GUwSzRLiomPYkCmoDc0qi9neg",
       "obj_token": "CjqSd4gYPo70FUxibSHc7Gffnfb"
+    },
+    "深度学习基础（精华版）/03_深度学习网络架构.md": {
+      "sha": "fc53f540a0fb9e46746a5382526b060aeb34d008",
+      "imgs": {
+        "深度学习基础（精华版）/imgs/ch_03/图3-1.png": "8d7e2a2bf9a6d7856d9835b3f2912998349f52de",
+        "深度学习基础（精华版）/imgs/ch_03/图3-10.png": "69d4d666690c3044413910f28dc0424a563d7278",
+        "深度学习基础（精华版）/imgs/ch_03/图3-11.png": "3c6e78c24a26ebec85cb692ad47137e12a8e6cbe",
+        "深度学习基础（精华版）/imgs/ch_03/图3-12.png": "cc00bab52d11d06421d9b8fc234edb46aeb1eafa",
+        "深度学习基础（精华版）/imgs/ch_03/图3-13.png": "7c415e427006307b4cf29974ff8dd5a7d7408350",
+        "深度学习基础（精华版）/imgs/ch_03/图3-14.png": "57b93fcf135e76f2d9d61e3ae16ca41e677651f3",
+        "深度学习基础（精华版）/imgs/ch_03/图3-15.png": "8ae64c9e790605471811b5b7c492305dc5255e8c",
+        "深度学习基础（精华版）/imgs/ch_03/图3-16.png": "41be6890e5e3bc06d654b2946b1ef6f5581a06a8",
+        "深度学习基础（精华版）/imgs/ch_03/图3-17.png": "120072cfc7bbac3e710f373a8ffb907885f6534f",
+        "深度学习基础（精华版）/imgs/ch_03/图3-18.png": "fa82654bb5d05bab3052b3589f9994dfa48ded84",
+        "深度学习基础（精华版）/imgs/ch_03/图3-19.png": "95269671893eb7505cfd4e7e35a74f356ee76c63",
+        "深度学习基础（精华版）/imgs/ch_03/图3-2.png": "bb01d9f8f53f2ccc0848287f76b259503c4b168e",
+        "深度学习基础（精华版）/imgs/ch_03/图3-20.png": "7a51691d5b4b73ce796dc783ce307d846cb7c043",
+        "深度学习基础（精华版）/imgs/ch_03/图3-22.png": null,
+        "深度学习基础（精华版）/imgs/ch_03/图3-3.png": "3ccff317a217b1e402cd9b16e05c8dba5581915d",
+        "深度学习基础（精华版）/imgs/ch_03/图3-4.png": "833cf818b00429fae70558f8c07adc1bae738fb7",
+        "深度学习基础（精华版）/imgs/ch_03/图3-5.png": "74a9027a571fd2ff06a88bf0a78c3b789724dadd",
+        "深度学习基础（精华版）/imgs/ch_03/图3-6.png": "f868c4d5579be7c6268ffe4e97b5f826c58a2ca3",
+        "深度学习基础（精华版）/imgs/ch_03/图3-7.png": "193a1c5a0596fade41e0f35ba8e792e0baf7aabd",
+        "深度学习基础（精华版）/imgs/ch_03/图3-8.png": "5942b13f4a0fddcdf5feb9e342c11afa5db45eb9",
+        "深度学习基础（精华版）/imgs/ch_03/图3-9.png": "7c21816ef37f38b26fb7841b8b77beb3f4ffc4b9"
+      },
+      "node_token": "ZF6hwKzjEiLuEYkGGJvc6bGRnYf",
+      "obj_token": "GJoUdE0WuoyHY4x8BR3c7t93nPi"
     }
   }
 }
