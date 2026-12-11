@@ -544,6 +544,191 @@
       "sha": "248e9e934e713cfdcc25a282539f08bb068452f3",
       "node_token": "Cfk6w55ofiAQH7kUgE2cNXX4nIe",
       "obj_token": "YeZtdkwyzoBHUexDWCXcLBIAnIe"
+    },
+    "AI Agent基础/01_AIGC时代AI Agent基础高频考点.md": {
+      "sha": "af73f05194f1804ac9a65023e375c6719f7b39b7",
+      "node_token": "CnLlwbPVEiAMEukHZETctZ5ynFf",
+      "obj_token": "MJBndLxQKomJJmxmuH1csucWnzk"
+    },
+    "AI Agent基础/02_编码Agent与AgentOS工程高频考点.md": {
+      "sha": "2bb6a0cba6f60f47423fca640d4b4de136e6a076",
+      "node_token": "BGD0wNea3iVEevkNh8xcwVyenDb",
+      "obj_token": "TgHDdRR8LotW4BxvHSOcdwaynjd"
+    },
+    "AI Agent基础/03_Agent设计模式与工作流编排高频考点.md": {
+      "sha": "7e008b224ad4081e09236dbb941919088fec94a5",
+      "node_token": "OWN6wAbFJiEcaBkhGnYctjm3n1b",
+      "obj_token": "UElUdAw4Qo66CVxNpGbcMk9Qnad"
+    },
+    "AI Agent基础/04_MCP与A2A协议高频考点.md": {
+      "sha": "a0e42eb742930ef122dc20d3c3bfabf50a9c99f0",
+      "node_token": "LWauwzvbuitGVwkpWSUcWLH0ne0",
+      "obj_token": "KvwJdfpzPouQPMxCUSNcJIGpn4c"
+    },
+    "AI Agent基础/05_Agent记忆与上下文工程高频考点.md": {
+      "sha": "5d4b66b1d2e595b66d7ce61e4a319ab975c7dbf6",
+      "node_token": "WGQ6wY1ZKipy44kqRjicKV59nif",
+      "obj_token": "LFoVdDwGAoXKLIxCcZAcH3NMnwe"
+    },
+    "AI Agent基础/06_Agent安全评测与AgentOps高频考点.md": {
+      "sha": "fbcb0049261b76013ac531ef8b2596b8956ee332",
+      "node_token": "M7RpwXTctiTDSCkjAgNcvqXNnAd",
+      "obj_token": "Au1YdyzSCoihRAxZCTPcEFHWn5b"
+    },
+    "AI Agent基础/07_企业级Agent平台与产品落地高频考点.md": {
+      "sha": "4192e4c89ce009ee581a16f965c506dbf1389a13",
+      "node_token": "KzfBw4DQeita9zk8dMoceZWSnAh",
+      "obj_token": "X6GqdQBr9oMnfrxI4nmclJFZnVf"
+    },
+    "AI Agent基础/08_Agent_Harness_Engineering高频考点.md": {
+      "sha": "cb50f3022cb21d5b62cef8518d92296a18f301e1",
+      "node_token": "C5Chwx4kSiASDVkKun8cvMZfnpg",
+      "obj_token": "Qm1hdtZ4loSAvgxLZuYcElnLn4d"
+    },
+    "AI Agent基础/09_自进化Agent与多平台运行时高频考点.md": {
+      "sha": "7519b685ddc9b0c78c3822703684a66eb6892d37",
+      "node_token": "SqnNwEXpSi9sp6kUxDxc7yxknEh",
+      "obj_token": "ZRRCd0nhbo823kxX7YPcv7O2nDh"
+    },
+    "AI Agent基础/10_Agent_RAG与混合检索工程高频考点.md": {
+      "sha": "909c388e2c3c32d78a67ad0323641acc1b360969",
+      "node_token": "FCiDwCD7PixNIokvVGtc9zmPnWe",
+      "obj_token": "KRKvdsmu4oBPrOxmdEacf3jHnTe"
+    },
+    "AI Agent基础/readme.md": {
+      "sha": "8b711ddf32d516b28c71c28c77886a4720159e77",
+      "node_token": "AMruwiYuGiSWDbkErB0cm6IXnxe",
+      "obj_token": "WnOBdunCto7A70xOujGcVLSanPe"
+    },
+    "机器学习基础/readme.md": {
+      "sha": "c4f18ed8fd3cd81f3fe6695ab1401d1ae980302a",
+      "node_token": "KB2XwH6LLi6cgLk8iancfrqTnz7",
+      "obj_token": "L6tedLfpNoDbP1xaWXFcnVqBnpf"
+    },
+    "机器学习基础/损失函数知识点.md": {
+      "sha": "4b3f07db61fd0dd0abc23548a31381adba32ecdd",
+      "node_token": "D0VnwmPSlibZuGkWUoycMpFbnzd",
+      "obj_token": "FnFcdz7zRoFOrwxsTWOcysAWnvd"
+    },
+    "机器学习基础/机器学习优化方法知识点.md": {
+      "sha": "8edc60710dbd4e9c5b0c66ebd22193ab18a1edc0",
+      "node_token": "Qo97w6GGji7p7BkiFlTcaFasnsb",
+      "obj_token": "ZTsUdRUJ9oV2UGxESuQc7cQYn4g"
+    },
+    "机器学习基础/机器学习基础概念知识点.md": {
+      "sha": "e14df315073e7e8356a5fe8cc6f959dc01c6d9e4",
+      "node_token": "DB5WwBa0YidQG6kK3C1cgabtnZG",
+      "obj_token": "W3pFdN4HNolKWvxhwnscndhUnMI"
+    },
+    "机器学习基础/机器学习工程与时序预测知识点.md": {
+      "sha": "5a91f09b5693dd399b1c788ce34f806ed643bdb7",
+      "node_token": "CWr2wxGCAicTjUkgMuicy1Eynyc",
+      "obj_token": "NrpJdViQioXaYJxVUgXcQ5son7e"
+    },
+    "机器学习基础/模型评估知识点.md": {
+      "sha": "d7e4fc5ed45c379ec153152da63c1972bfdbb267",
+      "node_token": "CZ0rwQ801iMWvnkN04ucVZ8xnKb",
+      "obj_token": "EgtLdZGllo3fF6xL7qkc2b70nOd"
+    },
+    "机器学习基础/经典机器学习算法知识点.md": {
+      "sha": "ae2ead4facf2927ed7eb738fe1317f76438312c9",
+      "node_token": "LtJVw8B15inC5AkpVdFc0utfnZg",
+      "obj_token": "WPO4dspQBoJyuXxVJ3Oc0xSinId"
+    },
+    "模型部署基础/readme.md": {
+      "sha": "b660e10ab63da01db4f6a41f973a4dc67b7e4a58",
+      "node_token": "R1kBwLTd2iDvlXksaF4cLRgtnhh",
+      "obj_token": "TwQKdv5sMo4BqSxoUIscsu5Jnfb"
+    },
+    "模型部署基础/大模型部署.md": {
+      "sha": "4c5fbb440ee1d98961810dfc7bba90025cec25bd",
+      "node_token": "TMkYwHndliEdMIkU9VXcl7Z0nFb",
+      "obj_token": "KiPsdeuTCoAxv4xh6dWcquZbnUh"
+    },
+    "模型部署基础/推理框架知识点.md": {
+      "sha": "414d84b9bf8b7778cdcf1975b98acb45a73b522a",
+      "node_token": "BzI1wL9kQizupwkfNNzcF1GXn1c",
+      "obj_token": "Hpiqd5UFooAnD0xW53wcN7Jhn5w"
+    },
+    "模型部署基础/数据处理知识点.md": {
+      "sha": "113c91b04fc22b45495d73c040bc300e39415b0a",
+      "node_token": "RVTnwVoL1iOKUbk5T3FcLKdNnAb",
+      "obj_token": "HJlwdMDy2oF4Btxg72DckDg5npm"
+    },
+    "模型部署基础/模型压缩知识点.md": {
+      "sha": "eab2efa4170527f34758f4da3f8508cfc2d98fe5",
+      "node_token": "RBSpw55fniYZuQksmaocRk5VnZc",
+      "obj_token": "RxIIdGm1CoZeNsx5exccs0AjnFf"
+    },
+    "模型部署基础/模型部署基础概念.md": {
+      "sha": "f5646ed047d3584c88faa016c6010da37d50c81e",
+      "node_token": "UERtwJGzciCsU6klQg1c00K7ndg",
+      "obj_token": "FmSFdf0iEoe5YdxtbDScSGtwnXf"
+    },
+    "模型部署基础/自定义算子实现.md": {
+      "sha": "63f11a6340d6e10fea35022cfac339ed58ecbb8a",
+      "node_token": "NRiUwSKRiicb0GkCSZjcsQiknwu",
+      "obj_token": "KRTldAZIRoehdLxZDD4c0nrInVf"
+    },
+    "模型部署基础/边云端部署知识点.md": {
+      "sha": "43b1d54c36aeca6af2734daf526f42a5f6515fc7",
+      "node_token": "HPJfwUs7DiCQrukMr3ycRTzfnwg",
+      "obj_token": "Ulpcdrz9joLiq1xMKsAcmfoPnte"
+    },
+    "模型部署基础（精华版）/6.1推理部署综述.md": {
+      "sha": "21ce1b503e13d21ac0a198c4c8c29a7f8d398597",
+      "node_token": "OFFKwpKAdiZwQykBQJIcylrSn4N",
+      "obj_token": "VepBdzX0LoaAXaxNQuucIAxmnCf"
+    },
+    "模型部署基础（精华版）/6.2传统模型部署：ONNX与TensorRT.md": {
+      "sha": "6e41e9e5607d2e253c490a1c4d0ee55a6168c34c",
+      "node_token": "NApWwncJqi5DcRkEScMcbogLnId",
+      "obj_token": "Ub3mdWww4oT9QlxcTGHc9pvUnPg"
+    },
+    "模型部署基础（精华版）/6.3大模型部署技术.md": {
+      "sha": "710bfe2a5cf6243dc184750caf81b5bc4d8aeff9",
+      "node_token": "AdW5wuvFti3WCHk6fBUcca2WnQe",
+      "obj_token": "IEgJdDWUIoZbg3xqhUUcqOiOnEg"
+    },
+    "模型部署基础（精华版）/6.4性能分析与调优工具.md": {
+      "sha": "82e558ebe313963feb98b49c5c81e1a81d62829e",
+      "node_token": "Xnezwi0j7il4r7kiKhLcM7cknde",
+      "obj_token": "Fy4WdNZ68o9DW3xySUmcS9yVnHg"
+    },
+    "模型部署基础（精华版）/README.md": {
+      "sha": "48e3bbe7f51359f127a098ef1b431a8154fa2090",
+      "node_token": "UrIVw9L3ai2Yx1kHB6YcNINOnkd",
+      "obj_token": "VAmdd3Kwqo2FWPxHynccfUwingb"
+    },
+    "深度学习基础（精华版）/01_机器学习基础.md": {
+      "sha": "052af95781cc2daae5f35a98d31d097bae60c225",
+      "node_token": "UwIgwet2yia3SPklxO1cWdmlnvf",
+      "obj_token": "XpTMdaqG2onNClx1NFBcb1iknVd"
+    },
+    "深度学习基础（精华版）/02_深度学习基础.md": {
+      "sha": "5902d56ad06230c802f2e0aee0d945f2819c5a39",
+      "node_token": "W6jLwOhjkiLbG9k7faMckWSQnKh",
+      "obj_token": "QGDddTtS2oD1JHxycqQcjc6HnYe"
+    },
+    "深度学习基础（精华版）/03_深度学习网络架构.md": {
+      "sha": "fc53f540a0fb9e46746a5382526b060aeb34d008",
+      "node_token": "ZF6hwKzjEiLuEYkGGJvc6bGRnYf",
+      "obj_token": "GJoUdE0WuoyHY4x8BR3c7t93nPi"
+    },
+    "深度学习基础（精华版）/04_模型训练与优化.md": {
+      "sha": "7a311f649fc7e43ea757840c90473a9c4c314cc7",
+      "node_token": "QtmswidZli8WT6kDHcscv8uinWc",
+      "obj_token": "B4rDdeOtvoQKqHxczjTctHkOn7d"
+    },
+    "深度学习基础（精华版）/05_深度学习框架与工具.md": {
+      "sha": "7bcd530adda4e6268ac46ce9445204945cf57093",
+      "node_token": "LGm7wRX2XiX0wOk7Sgwc4XUinjh",
+      "obj_token": "Yz40dQDkBonWr1xMsmrcd6S6nRd"
+    },
+    "深度学习基础（精华版）/README.md": {
+      "sha": "f5f6401acaf65eeb6d75c6be816c724eed2dee8f",
+      "node_token": "YqFZwIF53iXmwwkw6p5c577Unpq",
+      "obj_token": "PUkGdw4SSoNwomxCgsCcWgfOnLc"
     }
   }
 }
