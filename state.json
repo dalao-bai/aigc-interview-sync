@@ -339,6 +339,211 @@
       "sha": "a0582fae01e1d87a70f73c71b208f449fc3cae8d",
       "node_token": "I5GCwjDcIiJtthk8pXkcrd70nZc",
       "obj_token": "QtEXdsl1goVIstxXidXc0FDhnYb"
+    },
+    "AIGC图像创作&AI绘画基础/01_扩散模型原理基础.md": {
+      "sha": "2f6187624c2507f596d27000c880321c525cd05c",
+      "node_token": "Hg23wOLbFiLJOBkkKz4cRVWYn6g",
+      "obj_token": "UrhCd8b6wodLznxXqZPcy65ynSg"
+    },
+    "AIGC图像创作&AI绘画基础/02_Stable Diffusion&FLUX系列大模型基础.md": {
+      "sha": "882c1d18d1e5bc5b046c41d3cc46ef09be57738e",
+      "node_token": "P7GUwSzRLiomPYkCmoDc0qi9neg",
+      "obj_token": "CjqSd4gYPo70FUxibSHc7Gffnfb"
+    },
+    "AIGC图像创作&AI绘画基础/03_类LoRA技术基础.md": {
+      "sha": "8b433840591f42c2d7188e7aba3a6d16cf0680ad",
+      "node_token": "Defdw531miQVLjkP5v0cjg80nAh",
+      "obj_token": "LG4rdhcy2oalhvxlm6VcbMninpf"
+    },
+    "AIGC图像创作&AI绘画基础/04_ControlNet以及AIGC主流可控生成技术基础.md": {
+      "sha": "321b45fc3aa6ebe11ea35166953f2bf264d3833c",
+      "node_token": "ZXoOwkJCVie4Otk3irFcvSB9nmd",
+      "obj_token": "CaxEdqVgSosgAPxKOLRcyTqmnJc"
+    },
+    "AIGC图像创作&AI绘画基础/05_主流AIGC图像生成编辑大模型汇总系列.md": {
+      "sha": "7da9f2e39ebf5373a048005235543dff49359113",
+      "node_token": "YGnww4Q8Li0CXfkayi9cs9I8nrc",
+      "obj_token": "FQlsdFHKWo1NFvxDKGTcykbHnCg"
+    },
+    "AIGC图像创作&AI绘画基础/06_GAN系列模型基础.md": {
+      "sha": "76837644fde5e5ffeeeb87e52448dcf395cc1cea",
+      "node_token": "Wt0bwop8ii9g06k9tKccpPKinrK",
+      "obj_token": "G6PwdXyFOofWRSx1nNIcmPb4nMg"
+    },
+    "AIGC图像创作&AI绘画基础/07_AIGC图像生成领域的训练&性能优化技术.md": {
+      "sha": "6d300a40673e371402b8947efe484104fed55386",
+      "node_token": "Vu1UwW8hsiSS9GkILUxcug9zngh",
+      "obj_token": "DqPVduzyuojyJrxoMJecyNWHnPc"
+    },
+    "AIGC图像创作&AI绘画基础/08_AIGC图像生成框架基础.md": {
+      "sha": "b3b6d965629b033fbf480edc2dd38a304e1dea87",
+      "node_token": "MHTzwxW5jicy9WkmIOdcFh2wnic",
+      "obj_token": "Tpq7d6cjtomRM3xzxqTc2tAhnOh"
+    },
+    "AIGC图像创作&AI绘画基础/09_AIGC图像生成领域的基础知识.md": {
+      "sha": "07cd8838e878fa68370240da98c944ee39a5ad62",
+      "node_token": "O3UFwYYaNi1EPSkPh6Gc95RTncb",
+      "obj_token": "MnxNdPkMYoV3l4xWfnucP5RInqe"
+    },
+    "AIGC图像创作&AI绘画基础/README.md": {
+      "sha": "0247b293b639b2a8253a5b67fa0c11a0d0bb35de",
+      "node_token": "Td5hwGLp7imppVkil1HcaRLUn5x",
+      "obj_token": "Cs8Qd50V2oe4TIx91LvcQtA9nwg"
+    },
+    "AI多模态基础/1_AI多模态理论基础高频考点.md": {
+      "sha": "21e0a277b9794b044a767672b8d0117767ecc48c",
+      "node_token": "CyidwGxBFinAfMkO68qcQj3WnSe",
+      "obj_token": "CXVBdbkf4oIYAVxCuOIcdMIOnCb"
+    },
+    "AI多模态基础/2_AI多模态核心组件高频考点.md": {
+      "sha": "db421850a397add08b1cf4bc2beee6dbc8680315",
+      "node_token": "SZu7wSUeYi4YN6kUCX0cc3n7npd",
+      "obj_token": "SYvhdw77pouhLRxKI3sczyByncb"
+    },
+    "AI多模态基础/3_AI多模态基石模型核心技术高频考点.md": {
+      "sha": "56091cea1bdb646f64f1e072f82808c7ab152931",
+      "node_token": "K7NcweWQXiOO44kmCnockxDyndd",
+      "obj_token": "M2fBdoH4xoPGZexn4iAcnvOenTe"
+    },
+    "AI多模态基础/4_AI多模态主流模型核心技术高频考点.md": {
+      "sha": "57d6841c7d5ab8ac2f34563f500da6da22e800e0",
+      "node_token": "OkE0w8r9li9htqkeTP8cbWVUnff",
+      "obj_token": "WQdqdO1EZoILWyx5vKacIT9PnOh"
+    },
+    "AI多模态基础/5_AI多模态原生模型高频考点.md": {
+      "sha": "8f3965de96a02709022765f6628aa57253a4c643",
+      "node_token": "UciPw1K66iWX1LkuWBBcWzyenId",
+      "obj_token": "CEPqd7C9goZ0tQxyKrGc50B8nRc"
+    },
+    "AI多模态基础/6_AI多模态下游应用高频考点.md": {
+      "sha": "63e0c846be5190a91458a376c5cb74a77464da33",
+      "node_token": "AdSOwiMCGiPXrCk65jLcAP45nSe",
+      "obj_token": "F4vydyoQzoVls2xWtW3czPkSn7d"
+    },
+    "AI数字人基础/01_AIGC时代数字人基础高频考点.md": {
+      "sha": "ed841f27d82c0cd70854329bd58fa4a9abf36cb3",
+      "node_token": "L5WfwI2THiHGJPksuk2c3Ak3nld",
+      "obj_token": "Ag2Odpt6EoC4V0xuXpgcjr11nHh"
+    },
+    "AI数字人基础/02_可控人体生成与角色动画高频考点.md": {
+      "sha": "22bd079e3bf4d1b478241ad6506545cdf2752dba",
+      "node_token": "YXUtwXum2ivPwRkLUywc7dqTnAb",
+      "obj_token": "B5DNdaWOnoC7PcxCBd7cISPFngg"
+    },
+    "AI数字人基础/03_音频驱动数字人与长视频生成高频考点.md": {
+      "sha": "95d26e4f3b2f027c8a952978218024ced2f8ff21",
+      "node_token": "NGnZwRFFli8lN1k8kc9cabgznae",
+      "obj_token": "MJQ2dgg8YokDswxDkdYczzbvnUh"
+    },
+    "AI数字人基础/04_ID保持换脸与虚拟换衣高频考点.md": {
+      "sha": "773030c656a7d43114077d8721f8cbdfa4819e4d",
+      "node_token": "MVzJwbFoUiwpRckVMIccAoIFnNd",
+      "obj_token": "LVYUdnofdol4GwxMCpEc4ccinGe"
+    },
+    "AI数字人基础/05_3D数字人与可微渲染高频考点.md": {
+      "sha": "43d7f107e5047f0ffe859e3f1bfca04907335b4c",
+      "node_token": "VgPDwLbITieUDrkGFj4cWKOanSc",
+      "obj_token": "ZzO2duJPHo7Zkdxx9m7ckhynnMg"
+    },
+    "AI数字人基础/06_GAN数字人与AIGC前沿高频考点.md": {
+      "sha": "420de740f51e1bd5cc16d635d8d9d1d47dc3ca1d",
+      "node_token": "KB5xwENMCiUR9bkDjANc1IkXnRd",
+      "obj_token": "QPc2dZREGoVVIex3LCRcH6aPnDb"
+    },
+    "AI数字人基础/readme.md": {
+      "sha": "8e664410c09a5f8f059c51210401a14f90ceb297",
+      "node_token": "TDx9wCPXIiJsRjkdXuScsJw3nmg",
+      "obj_token": "Z2HfdNmmRoGj26xPnBecVoQ7nld"
+    },
+    "AI视频基础/01_AI视频基础概念.md": {
+      "sha": "7502e9c070824df0fc51494ad4442195625b814e",
+      "node_token": "SVTfwRjM2iO9gBkFVuQcgekBngb",
+      "obj_token": "EGjVdOopcoxNwcxI6gZcdGAzn4d"
+    },
+    "AI视频基础/02_AI视频生成原理与模型架构.md": {
+      "sha": "05626aed3326d107ad6e8fc1660618d1889b37da",
+      "node_token": "Sl2awCYywifMX4k7SLNcThiJneh",
+      "obj_token": "KfT2doOyJo23HKxo0A9c7rcmnle"
+    },
+    "AI视频基础/03_视频生成与编辑技术路线.md": {
+      "sha": "88f1936a7758fa566c7a118114f7fbfd20b514fb",
+      "node_token": "ECBCwsGKAincQZkCTX9c09ron7o",
+      "obj_token": "LxAjdbp1xoecSMxIuX2cAaFpnib"
+    },
+    "AI视频基础/04_长视频生成与多镜头叙事.md": {
+      "sha": "2a520046dac74b0f47e7ddf52ef421f4d1de62d9",
+      "node_token": "PUR3wwZ5YicJ0akgdNXcyvzEnOh",
+      "obj_token": "LE8EdcEImo0xNfxjUk8c7YTynWc"
+    },
+    "AI视频基础/05_视频生成训练与工程优化.md": {
+      "sha": "d36313431a4dde2844228bfc37dd47ddcd6e1213",
+      "node_token": "PIJEwWgDzixoLGkfdwVcSjSnn0f",
+      "obj_token": "Ni1rdnI9cok9atxxntucBDQknSc"
+    },
+    "AI视频基础/06_AI视频多任务建模、创作工作流与能力拓展.md": {
+      "sha": "343927a3a4d64e48d41f2a861baa6b84f54dca4e",
+      "node_token": "JdiPwlnrHijGuokXYe9cbczYnFb",
+      "obj_token": "Cg45dtlg1oyBJkxQ1wBccoklnGc"
+    },
+    "AI视频基础/readme.md": {
+      "sha": "476fa8d159f26a04bcccf7fa8a483e403b562d09",
+      "node_token": "ArBnwdCHli1SsjkXZe2cFpagn5f",
+      "obj_token": "RzQGdhsUgogAzdxkOpicbuKonBd"
+    },
+    "经典模型/OCR高频知识点.md": {
+      "sha": "4045ea39367550c1543941ec5ff0ba16ea5b0ae4",
+      "node_token": "SvxbwBNeqijt73kkt8pcAOEWnwJ",
+      "obj_token": "XKLwdCE1RoRp8cx78PpctsUwnOf"
+    },
+    "经典模型/ReID高频知识点.md": {
+      "sha": "92ba1006112e52ca007c9ac73511fcc3f2a0b36b",
+      "node_token": "WYADwYJHoitLM8kUR7mcmwVbnzd",
+      "obj_token": "EkV8dK4u9oTwArx6HORcKat9nlb"
+    },
+    "经典模型/VAE与视觉潜空间高频知识点.md": {
+      "sha": "a42be8be28fa8dd6e10b2bfe7627b7f4331b433a",
+      "node_token": "JM5UwUwScindq3kDK9ncP0drnJb",
+      "obj_token": "AVukdkkL6otIrTxk0JWcZErBnVh"
+    },
+    "经典模型/readme.md": {
+      "sha": "94b0fe4b9e1a3b3378ee51b62d196460880bac14",
+      "node_token": "WLB0wObStiCk81kFlRYcpsQLnNb",
+      "obj_token": "GTkPdCmhdoEHY8xAbo7ciZZ4nre"
+    },
+    "经典模型/人脸模型高频知识点.md": {
+      "sha": "ab99ba676752c193dfe5c662eda0c2c0ced31bc2",
+      "node_token": "LNhnw9dNTi6cJckfjTgcd0pCnUu",
+      "obj_token": "BwAbd4VrAogBNwxa5LbcQ6yOnGb"
+    },
+    "经典模型/图像分割高频知识点.md": {
+      "sha": "7076ab7c498a3029d8fc4abf75a05918bbedf6c8",
+      "node_token": "J60UwBHSnios3XkMUyVcerUfnLc",
+      "obj_token": "AsCxd3V8WokpWXxSYrscw5BSnXf"
+    },
+    "经典模型/图像分类高频知识点.md": {
+      "sha": "95b353f52aa465c66252d2dde3e015f8b16b6da9",
+      "node_token": "JNSewjUeAi8r43kEvU1clSpLnmL",
+      "obj_token": "WYiJduGwLoxBJDxen1jcZ617nUf"
+    },
+    "经典模型/强化学习高频知识点.md": {
+      "sha": "2167420061fcbf196906aae28c5d4eb7257fb221",
+      "node_token": "RuNTwkKRmivNIhkETvtcDHRgnue",
+      "obj_token": "A4HHdI0PKo6FP3xjCoLcVy1lnob"
+    },
+    "经典模型/目标检测高频知识点.md": {
+      "sha": "c9ed6a61981385714d765036f8e927fe0414577a",
+      "node_token": "Ixe2wrEnTiHDsZk41fvcbwnfnoh",
+      "obj_token": "M0zIdAG8Wo6gCjxsQVQcJlMGnXg"
+    },
+    "经典模型/目标跟踪高频知识点.md": {
+      "sha": "cc706a10f5938bc7986c937f323e90670acea62c",
+      "node_token": "PAZxwvSdxisN34kacDxc839Jn4e",
+      "obj_token": "Rd17d5ucLo7Ntcxr5lGcWUdlnXf"
+    },
+    "经典模型/自然语言处理高频知识点.md": {
+      "sha": "248e9e934e713cfdcc25a282539f08bb068452f3",
+      "node_token": "Cfk6w55ofiAQH7kUgE2cNXX4nIe",
+      "obj_token": "YeZtdkwyzoBHUexDWCXcLBIAnIe"
     }
   }
 }
