@@ -98,7 +98,46 @@ INLINE_FORMULA = re.compile(r"\\\((.+?)\\\)", re.S)
 FENCE = re.compile(r"^\s{0,3}(```|~~~)")
 EMPTY_ANCHOR = re.compile(r"<a\s+(?:id|name)=[\"'][^\"']*[\"']\s*>\s*</a>", re.I)
 HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
+INLINE_CODE = re.compile(r"`[^`\n]*`")
+LINK_CLOSE = re.compile(r"\]\((https?://[^)\s]+)\)")
 SIZE_CACHE = {}
+
+
+def fix_emphasis(text):
+    """CommonMark 里 **文字 ** 和 ** 文字** 不算粗体，会留下字面星号。
+
+    把紧贴标记的空格挪到标记外面；行内代码先保护起来，避免误伤 `**kwargs` 这类内容。
+    """
+    codes = []
+
+    def save(m):
+        codes.append(m.group(0))
+        return f"\x00{len(codes) - 1}\x00"
+
+    text = INLINE_CODE.sub(save, text)
+    text = re.sub(r"\*\*(\S[^*\n]*?)[ \t]+\*\*", r"**\1** ", text)
+    text = re.sub(r"\*\*[ \t]+([^*\n]*?\S)\*\*", r"**\1**", text)
+    text = re.sub(r"(?<!\*)\*(\S[^*\n]*?)[ \t]+\*(?!\*)", r"*\1* ", text)
+    text = re.sub(r"(?<!\*)\*[ \t]+([^*\n]*?\S)\*(?!\*)", r"*\1*", text)
+    return re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], text)
+
+
+def fix_broken_links(line):
+    """上游个别表格单元格里链接缺左括号：文字](url) → [文字](url)。"""
+    out, pos = [], 0
+    for m in LINK_CLOSE.finditer(line):
+        head = line[:m.start()]
+        if head.count("[") > head.count("]"):
+            continue  # 正常链接
+        start = max(head.rfind("|"), -1) + 1
+        label = head[start:].strip()
+        if not label or "[" in label or "]" in label:
+            continue
+        out.append(line[pos:start])
+        out.append(f"[{label}]({m.group(1)})")
+        pos = m.end()
+    out.append(line[pos:])
+    return "".join(out)
 
 
 def image_paths(md, path):
@@ -220,6 +259,8 @@ def transform(md, path):
             continue
         # 空锚点会被转成空白段落，先删掉；注释同理
         text = EMPTY_ANCHOR.sub("", HTML_COMMENT.sub("", text))
+        text = fix_emphasis(text)
+        text = "\n".join(fix_broken_links(l) for l in text.split("\n"))
         text = rewrite_images(text, path)
         text = normalize_formulas(text)
         text = rewrite_links(text, path)
