@@ -91,7 +91,9 @@ def fetch_raw(path):
 # ---------- 内容改写 ----------
 
 IMG_MD = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)(\s+\"[^\"]*\")?\)")
-IMG_HTML_SRC = re.compile(r"(<img[^>]+src=[\"'])([^\"']+)([\"'])", re.I)
+IMG_TAG = re.compile(r"<img\b[^>]*>", re.I)
+SRC_ATTR = re.compile(r"src=[\"']([^\"']+)[\"']", re.I)
+ALT_ATTR = re.compile(r"alt=[\"']([^\"']*)[\"']", re.I)
 REL_LINK = re.compile(r"\]\((?!https?://|mailto:|#)([^)\s]+)(\s+\"[^\"]*\")?\)")
 BLOCK_FORMULA = re.compile(r"\\\[(.+?)\\\]", re.S)
 INLINE_FORMULA = re.compile(r"\\\((.+?)\\\)", re.S)
@@ -150,8 +152,11 @@ def image_paths(md, path):
             t = m.group(2)
             if not t.startswith(("http://", "https://")):
                 out.add(posixpath.normpath(posixpath.join(posixpath.dirname(path), t.split("#")[0])))
-        for m in IMG_HTML_SRC.finditer(text):
-            t = m.group(2)
+        for m in IMG_TAG.finditer(text):
+            sm = SRC_ATTR.search(m.group(0))
+            if not sm:
+                continue
+            t = sm.group(1)
             if not t.startswith(("http://", "https://")):
                 out.add(posixpath.normpath(posixpath.join(posixpath.dirname(path), t.split("#")[0])))
     return sorted(out)
@@ -202,23 +207,43 @@ def image_ok(url):
     return ok
 
 
+BROKEN_IMG = re.compile(r"!\[[^\]]*\]\([^)\n]*\n[^)]*\)")
+
+
+def join_broken_images(text):
+    """上游有个别图片路径被换行截断，先把路径里的换行去掉。"""
+    return BROKEN_IMG.sub(lambda m: m.group(0).replace("\n", ""), text)
+
+
 def rewrite_images(text, path):
     if not MANIFEST.get("images", {}).get("enabled", True):
-        return IMG_MD.sub("", IMG_HTML_SRC.sub(r"\1\3", text))
+        return IMG_MD.sub("", IMG_TAG.sub("", text))
+
+    def resolve(target):
+        return target if target.startswith(("http://", "https://")) else raw_url(path, target)
 
     def md_repl(m):
         alt, target = m.group(1), m.group(2)
-        url = target if target.startswith(("http://", "https://")) else raw_url(path, target)
+        url = resolve(target)
         if image_ok(url):
             return f"![{alt}]({url})"
         return f"[图片未同步：{alt or target}]({url})"
 
     def html_repl(m):
-        target = m.group(2)
-        url = target if target.startswith(("http://", "https://")) else raw_url(path, target)
-        return m.group(1) + url + m.group(3) if image_ok(url) else m.group(1) + m.group(3)
+        tag = m.group(0)
+        sm = SRC_ATTR.search(tag)
+        if not sm:
+            return tag
+        target = sm.group(1)
+        am = ALT_ATTR.search(tag)
+        alt = am.group(1) if am else ""
+        url = resolve(target)
+        if image_ok(url):
+            return f'<img src="{url}" alt="{alt}">'
+        # 图不存在或太大：整段换成文字链接，避免留下空图片块
+        return f"[图片未同步：{alt or target}]({url})"
 
-    return IMG_HTML_SRC.sub(html_repl, IMG_MD.sub(md_repl, text))
+    return IMG_TAG.sub(html_repl, IMG_MD.sub(md_repl, text))
 
 
 def normalize_formulas(text):
@@ -259,6 +284,7 @@ def transform(md, path):
             continue
         # 空锚点会被转成空白段落，先删掉；注释同理
         text = EMPTY_ANCHOR.sub("", HTML_COMMENT.sub("", text))
+        text = join_broken_images(text)
         text = fix_emphasis(text)
         text = "\n".join(fix_broken_links(l) for l in text.split("\n"))
         text = rewrite_images(text, path)
@@ -423,9 +449,9 @@ class Feishu:
 
     def _after(self, doc_id, src, dst, img_urls):
         if src.get("block_type") == 27:
-            url = img_urls.get(src.get("_src_id"))
-            if url and dst.get("block_id"):
-                if not self.upload_image(doc_id, dst["block_id"], url):
+            url = img_urls.get(src.get("_src_id"), "")
+            if dst.get("block_id"):
+                if not url or not self.upload_image(doc_id, dst["block_id"], url):
                     self._img_failed[dst["block_id"]] = url
             return
         self._fill(doc_id, src, dst, img_urls)
@@ -441,12 +467,15 @@ class Feishu:
                 if idx is None:
                     continue
                 self.delete_children(doc_id, parent, idx, idx + 1)
+                elements = [{"text_run": {"content": "图片未同步：", "text_element_style": {}}}]
+                if url:
+                    elements.append({"text_run": {"content": url,
+                                                  "text_element_style": {"link": {"url": url}}}})
+                else:
+                    elements.append({"text_run": {"content": "（源文件里没有这张图）",
+                                                  "text_element_style": {}}})
                 self.insert_blocks(doc_id, parent, [{
-                    "block_type": 2,
-                    "text": {"elements": [
-                        {"text_run": {"content": "图片未同步：", "text_element_style": {}}},
-                        {"text_run": {"content": url, "text_element_style": {"link": {"url": url}}}},
-                    ]},
+                    "block_type": 2, "text": {"elements": elements},
                 }], index=idx)
             except Exception as exc:
                 log(f"   ! 替换失败图片块出错: {exc}")
