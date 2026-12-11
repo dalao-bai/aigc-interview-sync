@@ -1821,161 +1821,223 @@
     },
     "具身智能基础/01_具身智能核心基础知识.md": {
       "sha": "e9b3b87f393f7c91bd88a0bd0dc4e1453647037d",
+      "imgs": {},
       "node_token": "TGO3wocv4i1hSAk7w2VcziCgnKe",
       "obj_token": "Io3PdFReLoPknaxLjD4c9ZoSndf"
     },
     "具身智能基础/01_基础知识.md": {
       "sha": "9cdc98160cbc78213d2da2d59b72f3b24b8b21f1",
+      "imgs": {
+        "具身智能基础/imgs/img0.png": "ad03d4da1b3fad0560b1b72ec4f0a115a0f1c729",
+        "具身智能基础/imgs/img1.png": "12c2193b0b35000273e1e73f8874d0df3952327a",
+        "具身智能基础/imgs/img2.png": "ec09d240a007164075d2775fbaab14baa12a6965",
+        "具身智能基础/imgs/img3.png": "8f2192ec33d54ab7c2eb49f39be094cccf6a67e2"
+      },
       "node_token": "NrJ5wL0TsiLIApkobJCcuW0pn8c",
       "obj_token": "TfFMdU6oAoLYqlxhUOqcswxhnCc"
     },
     "具身智能基础/02_具身智能核心架构与系统范式.md": {
       "sha": "843e5b04a72da5e465452c3424179735b029c55b",
+      "imgs": {},
       "node_token": "LzgGw4rZdikMWtkYab7cfrLDnbi",
       "obj_token": "VLQ7dZp3lovUEIxhkyqca14Dnlf"
     },
     "具身智能基础/03_具身感知与三维世界表示高频考点.md": {
       "sha": "e2642ac97ded70f993d86da150c99215510c1438",
+      "imgs": {},
       "node_token": "JNV8wGmt0i5H1qkyrR8cylGvn6E",
       "obj_token": "OMwedwBJwoF75Gxiwp4cUyh9n2c"
     },
     "具身智能基础/04_具身任务规划与决策推理高频考点.md": {
       "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "imgs": {},
       "node_token": "Qd1dwmo9BiRXhekEOWucYs7ynab",
       "obj_token": "O1Rsd5TbboNgNmxxnBEcDWxSn26"
     },
     "具身智能基础/05_机器人学习与动作生成高频考点.md": {
       "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "imgs": {},
       "node_token": "MBqpwZek7ibF30kZ7H5cTQZanne",
       "obj_token": "Qptkd72uuoDsbOxARakc3J9Vn9f"
     },
     "具身智能基础/06_VLA与具身基础模型高频考点.md": {
       "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "imgs": {},
       "node_token": "PiMDw1oUQiKBJbkw2U3chSeanme",
       "obj_token": "YfLbdgfRwoL88KxESpmcxrDInIb"
     },
     "具身智能基础/07_具身数据工程、仿真与Sim2Real高频考点.md": {
       "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "imgs": {},
       "node_token": "CuBHwHvEbiZlTlkMFtocek3Ynfh",
       "obj_token": "StkHd8ZnQoxSiOxclSTcdwDWnTc"
     },
     "具身智能基础/08_具身智能评估、安全部署与未来趋势高频考点.md": {
       "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "imgs": {},
       "node_token": "FZC4wyQ48isQyskTm4Uci582n4f",
       "obj_token": "HFr6d3y0fomicwxSTiUcy1gWn0l"
     },
     "具身智能基础/readme.md": {
       "sha": "e79504350f976f9719a390200437700db763687e",
+      "imgs": {},
       "node_token": "KTDNwCoVmid7NOkbkdXcOZ7Hnfd",
       "obj_token": "Yym0dunoaotC0yxsltGchwRAnof"
     },
     "数学&物理本质原理基础/01_AIGC时代数学基础高频考点.md": {
       "sha": "6ae91394569e95d795fdd1c4f08d674d88348a37",
+      "imgs": {
+        "数学&物理本质原理基础/imgs/dynamics.png": "d60662631b43f4398c55835cd879fcdd18c4fb8f",
+        "数学&物理本质原理基础/imgs/gaussian_mass.png": "2057978d785a5ca2ef597f55de8f6e9a43afe94d",
+        "数学&物理本质原理基础/imgs/svd_geometry.png": "2ad478d0b601b5edd8ba3f7aa09ad6373abe27e1"
+      },
       "node_token": "LRuYwEhPfiFWbJkTXlpcEVUnnqf",
       "obj_token": "Cf1gdkbcYowvn6x7ZhDcQPe3nWg"
     },
     "数学&物理本质原理基础/02_AIGC数学公式推导高频考点.md": {
       "sha": "f1f737a90f1872ec3a04b654417679500e4a1573",
+      "imgs": {
+        "数学&物理本质原理基础/imgs/ode_sde_marginals.png": "84d9dfe8a1fdd983f74f6360c8ed34081285e911",
+        "数学&物理本质原理基础/imgs/ppo_clipping.png": "18af4cc13bba98e779e14243d8fb985f60276bb2"
+      },
       "node_token": "I6qKw8PYqiqPTAk64jicvaTYnFa",
       "obj_token": "VakOdBr0LovCMGxcJDsc7Vjenpg"
     },
     "数学&物理本质原理基础/03_大模型与多模态最新数学专题.md": {
       "sha": "0fdd643fce9129e5d8fe2bdc3f2cd289d392e88c",
+      "imgs": {
+        "数学&物理本质原理基础/imgs/formal_proof.png": "0fe66cfdd7653fb9421c21f87ca403759897313c",
+        "数学&物理本质原理基础/imgs/meanflow_velocity.png": "b85b110f1854a068de9605dcbed052af36effb76",
+        "数学&物理本质原理基础/imgs/speculative_mass.png": "316045ce76a38d5e6830386edff00a13d70ed8b3"
+      },
       "node_token": "ZRtnwCGFZiYuI3kWPNxcvvUJnzg",
       "obj_token": "FzeOddlJJoncs7xgS6MciUkBnOe"
     },
     "数学&物理本质原理基础/Readme.md": {
       "sha": "988e8fc4885d2df5bb96d7217c1b02b15a19e8c3",
+      "imgs": {},
       "node_token": "SCWlw7yHHiWRSvkrtCecA0U0nBb",
       "obj_token": "SvLvdpFFhoF4SRxf6ZPcya7enUf"
     },
     "数据结构&算法基础/01_数据结构与算法总览高频考点.md": {
       "sha": "dd30f8dd808826df0e4f9609f71cab315ee1f567",
+      "imgs": {},
       "node_token": "KTORwCM6sigfcKk9bCTcC3w0ndh",
       "obj_token": "TXi7dkWItolE6Xx2pmpcyzHMnEe"
     },
     "数据结构&算法基础/02_线性数据结构高频考点.md": {
       "sha": "60f35bf69e2458180791e3fae6ee83419099a937",
+      "imgs": {
+        "数据结构&算法基础/imgs/lru-cache.png": "82fb875a8cbffc923121b1cb4a2ac93634cfbdcf"
+      },
       "node_token": "QcZNwbvh0i3wqlkMcL6cXoOJnTv",
       "obj_token": "H8eRdG5kOonsXNxYkdIc4oA2nRh"
     },
     "数据结构&算法基础/03_排序查找哈希高频考点.md": {
       "sha": "c8274db3f9076706acd03a5cf28e0fcdbd649c5c",
+      "imgs": {},
       "node_token": "DI6Ywey4hiQFLqk6tgycei4Nnyd",
       "obj_token": "XvQ1dg3AJoAMSXxFOyHcAG4AnWg"
     },
     "数据结构&算法基础/04_树堆图高频考点.md": {
       "sha": "a1fe63316f53fffeb5b983b42f16ac50096df569",
+      "imgs": {},
       "node_token": "XBi2w6eOmiba16k8Iahcl9jXnzf",
       "obj_token": "K2BNdhBnZoThJyx6HcQctPejnZf"
     },
     "数据结构&算法基础/05_字符串与高级数据结构高频考点.md": {
       "sha": "74b581b3e25a83654ca858f8623a8a8a217b274f",
+      "imgs": {
+        "数据结构&算法基础/imgs/ann-filtering.png": "86d16e0560fe24cedcb37dcdf5341b00273a4fe6",
+        "数据结构&算法基础/imgs/prefix-cache.png": "dd12072a5b315e8f51d920469fcf34b1c282866d"
+      },
       "node_token": "VnVUwBkswiw63mk1y94c6ei8n5z",
       "obj_token": "AnFzdzhABoPa6rx0lOhcqYMgnmh"
     },
     "数据结构&算法基础/06_算法思想与AI应用高频考点.md": {
       "sha": "b7c2cbdea0356886e2db5d07b91858b03e3f775a",
+      "imgs": {},
       "node_token": "QAldwGBFGiwtxHkhyifcp0oYntb",
       "obj_token": "SKHKdQBpkoOdTdxzoJXcDrNon6c"
     },
     "数据结构&算法基础/07_三语言代码模板与AI场景实现高频考点.md": {
       "sha": "2b8fdb6911578672c82259667ac2b822a2107171",
+      "imgs": {},
       "node_token": "MSIqw9WVdiIkuUkKGiJcrhyrn2g",
       "obj_token": "Wy98d6nFfoGSJsxes7NcQJiDnXb"
     },
     "数据结构&算法基础/LeetCode Hot100深入浅出讲解.md": {
       "sha": "595095d88412a550b8f1c3be9b50cee7b514ac04",
+      "imgs": {},
       "node_token": "VIWwwtjK4ir7j2kpeEccMUIcnGb",
       "obj_token": "AltVdcxe1o0VImxVvBwcWw3XnNc"
     },
     "数据结构&算法基础/readme.md": {
       "sha": "12aef30c247e73d2267d9baeca840c28db9cc1e2",
+      "imgs": {},
       "node_token": "Ga1Awqs93ieKfjkoxancftxZnmh",
       "obj_token": "Rm9KdT86XoD1nhxU5cZc6CiFn7a"
     },
     "数据结构&算法基础/数据结构基础.md": {
       "sha": "4da884538dc84c05edd8772c6af5d752dad6a06c",
+      "imgs": {},
       "node_token": "Uah3wRLNPis6UbkMu0zcTAOsnng",
       "obj_token": "Lx8qdbVvToOvAlxgwE3cQTKHnjb"
     },
     "编程基础：C和C++/C和C++基础知识高频考点.md": {
       "sha": "addb0804ac65eff25c02da66839662b53a30548f",
+      "imgs": {},
       "node_token": "GiO7w3wLGibmWrkQPV3cJd3anKe",
       "obj_token": "QoNndeojIoFa3sx9rBrca9SWnye"
     },
     "编程基础：C和C++/C和C++实战及经典考点.md": {
       "sha": "dc44a4d477ba8b59bf40ce1449e772750c094ed2",
+      "imgs": {},
       "node_token": "CG3kwEbl6iL9P6kdCSBce39jnCe",
       "obj_token": "PAPbduWF6oJa8rxPsqXcGKL3ncg"
     },
     "编程基础：C和C++/C和C++进阶知识高频考点.md": {
       "sha": "de58d8ad4348ce28de8808d1c48b36e05cbde08e",
+      "imgs": {
+        "编程基础：C和C++/imgs/layout.png": "4bc5ce6db89b3046e4704bb2b144ef6f0afbca99",
+        "编程基础：C和C++/imgs/ownership.png": "a8865ca212f8d7d9fe154831efbae8ea0c9c5d50",
+        "编程基础：C和C++/imgs/queue.png": "e9b3b9e5d6f1840124176758044d0fd50ab9fe4f"
+      },
       "node_token": "OMJcwqiNIiOmH9kbtDycr1O8neh",
       "obj_token": "Q82AdzS5qodHaGxXJQocFFrRngg"
     },
     "编程基础：C和C++/readme.md": {
       "sha": "69684e2f9d60e27cd30a70254c1fdafaa600b942",
+      "imgs": {},
       "node_token": "LIxdwHOKhibzTckxtWcc2EKRnKb",
       "obj_token": "L13AdS52foOm7WxN38rcmIthnUd"
     },
     "编程基础：Python/AI行业常用Python代码案例考频考点.md": {
       "sha": "8a12d1faf0cb53348cb30e7eab44df5aeb2d3bb3",
+      "imgs": {
+        "编程基础：Python/imgs/pipeline.png": "6bbe3bbe1a24201fd782b00c8cb81447ba12600f"
+      },
       "node_token": "Ao9LwRvyNiuiQwkdpnlcKMzDn2c",
       "obj_token": "UFLgdIX8FopHKIxHm4lcvXI5nGf"
     },
     "编程基础：Python/Python基础知识高频考点.md": {
       "sha": "34769434694a83ef39a0aeb47d8c9ad2e1201f86",
+      "imgs": {},
       "node_token": "XoYAwhD8YiLl2hkPA3McMo02nme",
       "obj_token": "ZTG0d34xComAUMx3jcOckDT7nod"
     },
     "编程基础：Python/Python进阶知识高频考点.md": {
       "sha": "456b9eecc75f136dd041e6ff76cabdc05937db69",
+      "imgs": {
+        "编程基础：Python/imgs/broadcasting.png": "6fd62cc66635b110dff7fe99f936836677bb1a7b",
+        "编程基础：Python/imgs/copies.png": "f56e701c2a631ff9d4a523e376c867d6d32cfe4e"
+      },
       "node_token": "WH98wtz62i23YfkaEudcf4Mindh",
       "obj_token": "BO75dlOUfoCVvAxU4F6ci4vBnPf"
     },
     "编程基础：Python/readme.md": {
       "sha": "ce0885be2feb401b363367ad035defee32bd6603",
+      "imgs": {},
       "node_token": "YbAlwzTEViOortkP8jsc3ikonsh",
       "obj_token": "NfZrdAIk1o8gOwxyKSpcmNRvn4f"
     }
