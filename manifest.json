@@ -1,0 +1,35 @@
+{
+  "upstream": {
+    "repo": "WeThinkIn/AIGC-Interview-Book",
+    "branch": "main"
+  },
+  "space_id": "7683458091492379829",
+  "root_title": "AIGC-Interview-Book",
+  "dirs": [
+    "大厂高频面试题（实时更新）",
+    "AI Agent基础",
+    "大模型基础",
+    "AI多模态基础",
+    "AI数字人基础",
+    "AI视频基础",
+    "AIGC图像创作&AI绘画基础",
+    "经典模型",
+    "深度学习基础（精华版）",
+    "机器学习基础",
+    "模型部署基础",
+    "模型部署基础（精华版）",
+    "数据结构&算法基础",
+    "编程基础：Python",
+    "编程基础：C和C++",
+    "计算机基础",
+    "数学&物理本质原理基础",
+    "具身智能基础",
+    "AI行业面试求职经验指南",
+    "AI行业职业生涯开放性问题",
+    "热门AI学习核心课程与教程"
+  ],
+  "exclude_globs": ["*/imgs/*", "*/codes/*", "*/.github/*"],
+  "strip_images": true,
+  "max_blocks_per_doc": 8000,
+  "delete_removed": false
+}

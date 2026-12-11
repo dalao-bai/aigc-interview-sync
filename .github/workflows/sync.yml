@@ -1,0 +1,58 @@
+# 每天北京时间 03:00 同步一次；也可在 Actions 页面手动触发。
+#
+# 首次使用前需要准备：
+#   1. 在 open.feishu.cn 创建企业自建应用，开通权限：
+#        wiki:node:create  wiki:node:read  wiki:space:read
+#        docx:document:create  docx:document:write_only  docx:document.block:convert
+#      发布版本后，把应用加为「工作日常」知识空间的成员（可编辑）。
+#   2. 在本仓库 Settings → Secrets and variables → Actions 添加：
+#        FEISHU_APP_ID  FEISHU_APP_SECRET
+#   3. 确认 manifest.json 里的 space_id 和 dirs。
+
+name: sync-to-feishu
+
+on:
+  schedule:
+    - cron: "0 19 * * *"   # UTC 19:00 = 北京时间次日 03:00
+  workflow_dispatch:
+    inputs:
+      dirs:
+        description: "只同步这些目录（逗号分隔，留空为全部）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-to-feishu
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Sync
+        env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SYNC_ONLY: ${{ github.event.inputs.dirs }}
+        run: python sync.py
+
+      - name: Commit state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json
+          git diff --staged --quiet || git commit -m "chore: update sync state"
+          git push

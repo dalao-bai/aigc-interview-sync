@@ -1,0 +1,434 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""把上游 GitHub 仓库的 Markdown 增量同步到飞书知识库。
+
+环境变量：
+  FEISHU_APP_ID / FEISHU_APP_SECRET  企业自建应用凭证（用 tenant_access_token）
+  GITHUB_TOKEN                       读上游仓库，Actions 自动注入即可
+
+配置在 manifest.json，同步状态写在 state.json（由 workflow 提交回仓库）。
+"""
+
+import fnmatch
+import json
+import os
+import posixpath
+import re
+import sys
+import time
+from datetime import datetime, timezone, timedelta
+
+import requests
+
+API = "https://open.feishu.cn/open-apis"
+GH_API = "https://api.github.com"
+CST = timezone(timedelta(hours=8))
+
+MANIFEST = json.load(open("manifest.json", encoding="utf-8"))
+STATE_PATH = "state.json"
+BLOCK_BATCH = 50  # 实测 100 会报 field validation failed
+SLEEP = 0.35
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+# ---------- 上游读取 ----------
+
+def gh_headers():
+    h = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        h["Authorization"] = "Bearer " + token
+    return h
+
+
+def upstream_tree():
+    repo = MANIFEST["upstream"]["repo"]
+    branch = MANIFEST["upstream"]["branch"]
+    r = requests.get(f"{GH_API}/repos/{repo}/git/trees/{branch}?recursive=1",
+                     headers=gh_headers(), timeout=60)
+    r.raise_for_status()
+    data = r.json()
+    if data.get("truncated"):
+        log("!! 上游文件树被截断，结果可能不完整")
+    return data["tree"]
+
+
+def select_files(tree):
+    dirs = set(MANIFEST["dirs"])
+    only = os.environ.get("SYNC_ONLY", "").strip()
+    if only:  # 首次全量同步建议分批：SYNC_ONLY="大模型基础,AI Agent基础"
+        dirs &= {d.strip() for d in only.split(",") if d.strip()}
+    excludes = MANIFEST.get("exclude_globs", [])
+    out = []
+    for item in tree:
+        path = item["path"]
+        if item.get("type") != "blob" or not path.endswith(".md"):
+            continue
+        if path.split("/")[0] not in dirs:
+            continue
+        if any(fnmatch.fnmatch(path, pat) for pat in excludes):
+            continue
+        out.append({"path": path, "sha": item["sha"]})
+    return sorted(out, key=lambda x: x["path"])
+
+
+def fetch_raw(path):
+    repo = MANIFEST["upstream"]["repo"]
+    branch = MANIFEST["upstream"]["branch"]
+    url = f"https://raw.githubusercontent.com/{repo}/{branch}/" + requests.utils.quote(path)
+    for attempt in range(3):
+        r = requests.get(url, timeout=60)
+        if r.status_code == 200:
+            return r.text
+        time.sleep(2 * (attempt + 1))
+    r.raise_for_status()
+
+
+# ---------- 内容改写 ----------
+
+IMG_MD = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+IMG_HTML = re.compile(r"<img[^>]*>", re.I)
+REL_LINK = re.compile(r"\]\((?!https?://|mailto:|#)([^)\s]+)(\s+\"[^\"]*\")?\)")
+
+
+def rewrite_links(text, path):
+    repo = MANIFEST["upstream"]["repo"]
+    branch = MANIFEST["upstream"]["branch"]
+    base = posixpath.dirname(path)
+
+    def repl(m):
+        target = m.group(1)
+        if target.startswith("<") and target.endswith(">"):
+            target = target[1:-1]
+        anchor = ""
+        if "#" in target:
+            target, anchor = target.split("#", 1)
+            anchor = "#" + anchor
+        if not target:
+            return m.group(0)
+        resolved = posixpath.normpath(posixpath.join(base, target))
+        return f"](https://github.com/{repo}/blob/{branch}/{resolved}{anchor})"
+
+    return REL_LINK.sub(repl, text)
+
+
+def transform(md, path):
+    """去掉图片、把仓库内相对链接改成 GitHub 绝对链接，代码块内容不动。"""
+    lines = md.split("\n")
+    out, in_code = [], False
+    for line in lines:
+        stripped = line.lstrip()
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            in_code = not in_code
+            out.append(line)
+            continue
+        if in_code:
+            out.append(line)
+            continue
+        if MANIFEST.get("strip_images"):
+            line = IMG_MD.sub("", line)
+            line = IMG_HTML.sub("", line)
+            if not line.strip():
+                continue
+        line = rewrite_links(line, path)
+        out.append(line)
+
+    repo = MANIFEST["upstream"]["repo"]
+    branch = MANIFEST["upstream"]["branch"]
+    now = datetime.now(CST).strftime("%Y-%m-%d %H:%M")
+    notice = (f"> 本文自动同步自 [{repo}](https://github.com/{repo}/blob/{branch}/{path})，"
+              f"最后同步 {now}。内容由脚本覆盖更新，请勿直接编辑。\n\n")
+    return notice + "\n".join(out)
+
+
+# ---------- 飞书 ----------
+
+class Feishu:
+    def __init__(self, app_id, app_secret):
+        self.app_id = app_id
+        self.app_secret = app_secret
+        self.token = None
+        self.token_exp = 0
+        self.session = requests.Session()
+
+    def _refresh(self):
+        r = self.session.post(f"{API}/auth/v3/tenant_access_token/internal",
+                              json={"app_id": self.app_id, "app_secret": self.app_secret},
+                              timeout=30)
+        r.raise_for_status()
+        body = r.json()
+        if body.get("code") != 0:
+            raise RuntimeError(f"取 token 失败: {body}")
+        self.token = body["tenant_access_token"]
+        self.token_exp = time.time() + body.get("expire", 7200) - 300
+
+    def call(self, method, path, **kw):
+        for attempt in range(5):
+            if not self.token or time.time() > self.token_exp:
+                self._refresh()
+            headers = {"Authorization": "Bearer " + self.token}
+            headers.update(kw.pop("headers", {}))
+            r = self.session.request(method, API + path, headers=headers, timeout=60, **kw)
+            if r.status_code == 429 or r.status_code >= 500:
+                time.sleep(2 * (attempt + 1))
+                continue
+            body = r.json() if r.content else {}
+            if body.get("code") in (99991663, 99991664, 99991668):  # token 失效
+                self.token = None
+                continue
+            if body.get("code") != 0:
+                raise RuntimeError(f"{method} {path} 失败: {body.get('code')} {body.get('msg')}")
+            time.sleep(SLEEP)
+            return body.get("data", {})
+        raise RuntimeError(f"{method} {path} 重试超限")
+
+    # --- wiki 节点 ---
+
+    def list_nodes(self, space_id, parent_token=""):
+        items, page = [], None
+        while True:
+            params = {"page_size": 50}
+            if parent_token:
+                params["parent_node_token"] = parent_token
+            if page:
+                params["page_token"] = page
+            data = self.call("GET", f"/wiki/v2/spaces/{space_id}/nodes", params=params)
+            items.extend(data.get("items", []))
+            if not data.get("has_more"):
+                return items
+            page = data.get("page_token")
+
+    def ensure_node(self, space_id, parent_token, title, cache):
+        key = (parent_token, title)
+        if key in cache:
+            return cache[key]
+        for node in self.list_nodes(space_id, parent_token):
+            if node.get("title") == title:
+                cache[key] = node
+                return node
+        data = self.call("POST", f"/wiki/v2/spaces/{space_id}/nodes",
+                         json={"obj_type": "docx", "node_type": "origin",
+                               "title": title[:100], "parent_node_token": parent_token})
+        node = data["node"]
+        cache[key] = node
+        log(f"   + 新建节点 {title}")
+        return node
+
+    # --- 文档内容 ---
+
+    def convert(self, markdown):
+        return self.call("POST", "/docx/v1/documents/blocks/convert",
+                         json={"content_type": "markdown", "content": markdown})
+
+    def block_children(self, doc_id, block_id):
+        items, page = [], None
+        while True:
+            params = {"page_size": 500, "document_revision_id": -1}
+            if page:
+                params["page_token"] = page
+            data = self.call("GET", f"/docx/v1/documents/{doc_id}/blocks/{block_id}/children",
+                             params=params)
+            items.extend(data.get("items", []))
+            if not data.get("has_more"):
+                return items
+            page = data.get("page_token")
+
+    def clear_doc(self, doc_id):
+        ids = [b["block_id"] for b in self.block_children(doc_id, doc_id)]
+        if ids:
+            self.delete_children(doc_id, doc_id, 0, len(ids))
+
+    def delete_children(self, doc_id, block_id, start, end):
+        if end <= start:
+            return
+        self.call("DELETE", f"/docx/v1/documents/{doc_id}/blocks/{block_id}/children/batch_delete",
+                  json={"start_index": start, "end_index": end})
+
+    def insert_blocks(self, doc_id, parent_id, blocks, index=0):
+        created = []
+        for i in range(0, len(blocks), BLOCK_BATCH):
+            batch = blocks[i:i + BLOCK_BATCH]
+            data = self.call("POST", f"/docx/v1/documents/{doc_id}/blocks/{parent_id}/children",
+                             params={"document_revision_id": -1},
+                             json={"children": batch, "index": index + i})
+            created.extend(data.get("children", []))
+        return created
+
+    def write_doc(self, doc_id, data):
+        """两阶段写入：先插顶层块，再把容器块（表格单元格等）的内容补进去。"""
+        tree = split_tables(build_tree(data))
+        self.clear_doc(doc_id)
+        created = self.insert_blocks(doc_id, doc_id, [strip_children(b) for b in tree])
+        for src, dst in zip(tree, created):
+            self._fill(doc_id, src, dst)
+
+    def _fill(self, doc_id, src, dst):
+        src_kids = src.get("children") or []
+        if not src_kids or not dst.get("block_id"):
+            return
+        dst_kids = self.block_children(doc_id, dst["block_id"])
+        if not dst_kids:
+            # 服务端没预生成子块（嵌套列表等），直接插到父块下
+            created = self.insert_blocks(doc_id, dst["block_id"],
+                                         [strip_children(b) for b in src_kids], index=0)
+            for s, d in zip(src_kids, created):
+                self._fill(doc_id, s, d)
+            return
+        # 表格这类容器：服务端已生成单元格，逐个填内容并清掉占位空块
+        for src_child, dst_child in zip(src_kids, dst_kids):
+            grand = src_child.get("children") or []
+            placeholders = len(dst_child.get("children") or [])
+            created = []
+            if grand:
+                created = self.insert_blocks(doc_id, dst_child["block_id"],
+                                             [strip_children(b) for b in grand], index=0)
+            if placeholders:
+                self.delete_children(doc_id, dst_child["block_id"],
+                                     len(grand), len(grand) + placeholders)
+            for g_src, g_dst in zip(grand, created):
+                self._fill(doc_id, g_src, g_dst)
+
+
+def build_tree(data):
+    """转换接口返回扁平块列表，children 里是块 id，需要重建成可插入的嵌套结构。
+
+    插入前必须去掉 block_id / parent_id（临时值）和 table 的 merge_info（只读）。
+    """
+    by_id = {b["block_id"]: b for b in data.get("blocks", []) if b.get("block_id")}
+
+    def build(bid):
+        block = dict(by_id[bid])
+        block.pop("block_id", None)
+        block.pop("parent_id", None)
+        block.pop("parent_type", None)
+        kids = block.get("children")
+        if isinstance(kids, list) and kids and isinstance(kids[0], str):
+            block["children"] = [build(k) for k in kids if k in by_id]
+        return drop_merge_info(block)
+
+    order = data.get("first_level_block_ids") or [b["block_id"] for b in data.get("blocks", [])]
+    return [build(bid) for bid in order if bid in by_id]
+
+
+MAX_TABLE_ROWS = 9  # 实测单表最多 9 行，超了报 invalid param
+
+
+def split_tables(blocks):
+    """超过 9 行的表格拆成多个表，后续分块重复表头行。"""
+    out = []
+    for block in blocks:
+        if block.get("block_type") == 31:
+            prop = block.get("table", {}).get("property", {})
+            rows, cols = prop.get("row_size", 0), prop.get("column_size", 0)
+            cells = block.get("children") or []
+            if rows > MAX_TABLE_ROWS and cols and len(cells) == rows * cols:
+                header, body = cells[:cols], cells[cols:]
+                step = MAX_TABLE_ROWS - 1
+                for i in range(0, len(body), step):
+                    chunk = header + body[i:i + step]
+                    piece = dict(block)
+                    piece["table"] = {"property": dict(prop, row_size=len(chunk) // cols)}
+                    piece["children"] = chunk
+                    out.append(piece)
+                continue
+        if block.get("children"):
+            block = dict(block)
+            block["children"] = split_tables(block["children"])
+        out.append(block)
+    return out
+
+
+def strip_children(block):
+    """插入时不能带 children（表格单元格要由服务端生成），表格只保留 property。"""
+    b = dict(block)
+    b.pop("children", None)
+    if b.get("block_type") == 31:
+        b["table"] = {"property": b.get("table", {}).get("property", {})}
+    return b
+
+
+def drop_merge_info(node):
+    """merge_info 是只读字段，带着插入会报 invalid param。"""
+    if isinstance(node, dict):
+        return {k: drop_merge_info(v) for k, v in node.items() if k != "merge_info"}
+    if isinstance(node, list):
+        return [drop_merge_info(v) for v in node]
+    return node
+
+
+# ---------- 主流程 ----------
+
+def node_title(path):
+    return posixpath.basename(path)[:-3]
+
+
+def main():
+    app_id = os.environ.get("FEISHU_APP_ID")
+    app_secret = os.environ.get("FEISHU_APP_SECRET")
+    if not app_id or not app_secret:
+        sys.exit("缺少 FEISHU_APP_ID / FEISHU_APP_SECRET")
+
+    state = json.load(open(STATE_PATH, encoding="utf-8")) if os.path.exists(STATE_PATH) else {}
+    files_state = state.setdefault("files", {})
+    space_id = MANIFEST["space_id"]
+    fs = Feishu(app_id, app_secret)
+
+    root = fs.ensure_node(space_id, "", MANIFEST["root_title"], {})
+    log(f"根节点: {root['title']} ({root['node_token']})")
+
+    files = select_files(upstream_tree())
+    log(f"上游命中 {len(files)} 个 md")
+
+    cache = {}
+    ok = skipped = failed = 0
+    for f in files:
+        path, sha = f["path"], f["sha"]
+        recorded = files_state.get(path)
+        if recorded and recorded.get("sha") == sha:
+            continue
+
+        rel = path.split("/", 1)[1] if "/" in path else ""
+        parts = rel.split("/")[:-1]
+        parent = root["node_token"]
+        for depth in range(len(parts)):
+            title = parts[depth]
+            parent = fs.ensure_node(space_id, parent, title, cache)["node_token"]
+
+        node = fs.ensure_node(space_id, parent, node_title(path), cache)
+        doc_id = node["obj_token"]
+        try:
+            md = transform(fetch_raw(path), path)
+            data = fs.convert(md)
+            total = len(data.get("blocks", []))
+            if total > MANIFEST.get("max_blocks_per_doc", 8000):
+                log(f"   ! 跳过 {path}：{total} 个块，超过上限")
+                files_state[path] = {"sha": sha, "skipped": "too_many_blocks"}
+                skipped += 1
+                continue
+            fs.write_doc(doc_id, data)
+            files_state[path] = {"sha": sha, "node_token": node["node_token"], "obj_token": doc_id}
+            ok += 1
+            log(f"   ✓ {path} ({total} 块)")
+        except Exception as exc:  # 单篇失败不中断整体
+            failed += 1
+            log(f"   ✗ {path}: {exc}")
+
+        json.dump(state, open(STATE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+    if MANIFEST.get("delete_removed"):
+        alive = {f["path"] for f in files}
+        for path in list(files_state):
+            if path not in alive:
+                files_state.pop(path)
+
+    json.dump(state, open(STATE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    log(f"完成：更新 {ok}，跳过 {skipped}，失败 {failed}")
+    if failed:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
