@@ -577,6 +577,8 @@ def main():
         rec = files_state.get(f["path"])
         if not rec or rec.get("sha") != f["sha"]:
             return True
+        if "imgs" not in rec:  # 旧状态没有图片记录，补跑一次
+            return True
         # md 没变，但引用的图片变了（改了图、删了图）也要重写
         for img_path, sha in (rec.get("imgs") or {}).items():
             if blob_sha.get(img_path) != sha:
