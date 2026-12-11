@@ -27,7 +27,7 @@ CST = timezone(timedelta(hours=8))
 MANIFEST = json.load(open("manifest.json", encoding="utf-8"))
 STATE_PATH = "state.json"
 BLOCK_BATCH = 50  # 实测 100 会报 field validation failed
-SLEEP = 0.35
+SLEEP = 0.12
 
 
 def log(msg):
@@ -280,7 +280,14 @@ class Feishu:
         # 表格这类容器：服务端已生成单元格，逐个填内容并清掉占位空块
         for src_child, dst_child in zip(src_kids, dst_kids):
             grand = src_child.get("children") or []
-            placeholders = len(dst_child.get("children") or [])
+            placeholder_ids = dst_child.get("children") or []
+            if len(grand) == 1 and placeholder_ids and grand[0].get("block_type") == 2:
+                # 单元格只有一段文本：直接改写占位块，省掉一次插入 + 一次删除
+                self.patch_text(doc_id, placeholder_ids[0], grand[0]["text"]["elements"])
+                if len(placeholder_ids) > 1:
+                    self.delete_children(doc_id, dst_child["block_id"], 1, len(placeholder_ids))
+                continue
+            placeholders = len(placeholder_ids)
             created = []
             if grand:
                 created = self.insert_blocks(doc_id, dst_child["block_id"],
@@ -290,6 +297,11 @@ class Feishu:
                                      len(grand), len(grand) + placeholders)
             for g_src, g_dst in zip(grand, created):
                 self._fill(doc_id, g_src, g_dst)
+
+    def patch_text(self, doc_id, block_id, elements):
+        self.call("PATCH", f"/docx/v1/documents/{doc_id}/blocks/{block_id}",
+                  params={"document_revision_id": -1},
+                  json={"update_text_elements": {"elements": elements}})
 
 
 def build_tree(data):
@@ -390,8 +402,7 @@ def main():
         if recorded and recorded.get("sha") == sha:
             continue
 
-        rel = path.split("/", 1)[1] if "/" in path else ""
-        parts = rel.split("/")[:-1]
+        parts = path.split("/")[:-1]  # 除文件名外的全部目录层级
         parent = root["node_token"]
         for depth in range(len(parts)):
             title = parts[depth]
