@@ -1,1 +1,39 @@
-{}
+{
+  "files": {
+    "大模型基础/01_基础概念与概述.md": {
+      "sha": "9c5c71d2fda8fc0836e24742236e9ad95f1908fc",
+      "node_token": "UJdEwKb5riUMzbkRJHtct53vnNo",
+      "obj_token": "LyE8d7Is1o2aB1xwIJycKsmFnGf"
+    },
+    "大模型基础/02_模型架构与工作原理.md": {
+      "sha": "60378b2f7e5a7cbb11f13d5b5efca51e716c0a6c",
+      "node_token": "PVZ8wpAxminX4rkS085crkr8noc",
+      "obj_token": "BZKsdF7FEoPypJxvRE6cAuQgnVe"
+    },
+    "大模型基础/03_预训练：训练与数据处理.md": {
+      "sha": "591db1b0d519b59425cf8dcab7e881282f514c33",
+      "node_token": "Mbchwon29iEdSUk4AD2cGY04nab",
+      "obj_token": "LrDxdCFwDo5Ziixtttbcegscn7e"
+    },
+    "大模型基础/04_后训练：微调与对齐.md": {
+      "sha": "f9a3fb86ad1fdce36c709d78d7fa36a0df252cce",
+      "node_token": "Cw0fwTQHliwDFekhcUQc8dKwnTe",
+      "obj_token": "CsFVd6JZkonq19xU8Jkc1nYbnbg"
+    },
+    "大模型基础/05_提示工程：应用大模型的高级方法.md": {
+      "sha": "4332af451d97c55162329002754a69d701ec3c4a",
+      "node_token": "AGtbweu3Vi2F1okzxBycTSRInyd",
+      "obj_token": "GJlcdjJaPo9aOUxHzdjcWay5nmc"
+    },
+    "大模型基础/06_模型评估：多维评估大语言模型.md": {
+      "sha": "1e87d88c0160313040079e7cfc0ade7cdcb89dde",
+      "node_token": "Ud5Zw45K8i6xB6kBDr2ceaVCnGc",
+      "obj_token": "WRTIdBfi6oeUo5xRUbHckPFbnbf"
+    },
+    "大模型基础/07_模型拆解：跨周期技术拆解.md": {
+      "sha": "4b3190265d3d1f911aeefa2d8ee37d8a644f6c09",
+      "node_token": "SB3RwnIzciydjPkIUiFcLgOmn3g",
+      "obj_token": "J1wvdu0Vwo1zvIxJs5xcsNRLnBh"
+    }
+  }
+}
