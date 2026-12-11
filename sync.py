@@ -96,7 +96,26 @@ REL_LINK = re.compile(r"\]\((?!https?://|mailto:|#)([^)\s]+)(\s+\"[^\"]*\")?\)")
 BLOCK_FORMULA = re.compile(r"\\\[(.+?)\\\]", re.S)
 INLINE_FORMULA = re.compile(r"\\\((.+?)\\\)", re.S)
 FENCE = re.compile(r"^\s{0,3}(```|~~~)")
+EMPTY_ANCHOR = re.compile(r"<a\s+(?:id|name)=[\"'][^\"']*[\"']\s*>\s*</a>", re.I)
+HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
 SIZE_CACHE = {}
+
+
+def image_paths(md, path):
+    """这篇文档引用到的仓库内图片路径（用于增量判断图片是否变了）。"""
+    out = set()
+    for is_code, text in split_fences(md):
+        if is_code:
+            continue
+        for m in IMG_MD.finditer(text):
+            t = m.group(2)
+            if not t.startswith(("http://", "https://")):
+                out.add(posixpath.normpath(posixpath.join(posixpath.dirname(path), t.split("#")[0])))
+        for m in IMG_HTML_SRC.finditer(text):
+            t = m.group(2)
+            if not t.startswith(("http://", "https://")):
+                out.add(posixpath.normpath(posixpath.join(posixpath.dirname(path), t.split("#")[0])))
+    return sorted(out)
 
 
 def split_fences(md):
@@ -199,6 +218,8 @@ def transform(md, path):
         if is_code:
             out.append(text)
             continue
+        # 空锚点会被转成空白段落，先删掉；注释同理
+        text = EMPTY_ANCHOR.sub("", HTML_COMMENT.sub("", text))
         text = rewrite_images(text, path)
         text = normalize_formulas(text)
         text = rewrite_links(text, path)
@@ -209,7 +230,8 @@ def transform(md, path):
     now = datetime.now(CST).strftime("%Y-%m-%d %H:%M")
     notice = (f"> 本文自动同步自 [{repo}](https://github.com/{repo}/blob/{branch}/{path})，"
               f"最后同步 {now}。内容由脚本覆盖更新，请勿直接编辑。\n\n")
-    return notice + "\n".join(out)
+    body = re.sub(r"\n{3,}", "\n\n", "\n".join(out))
+    return notice + body
 
 
 # ---------- 飞书 ----------
@@ -547,9 +569,21 @@ def main():
     root = fs.ensure_node(space_id, "", MANIFEST["root_title"])
     log(f"根节点: {root['title']} ({root['node_token']})")
 
-    files = select_files(upstream_tree())
-    todo = [f for f in files
-            if files_state.get(f["path"], {}).get("sha") != f["sha"]]
+    tree = upstream_tree()
+    files = select_files(tree)
+    blob_sha = {i["path"]: i.get("sha") for i in tree if i.get("type") == "blob"}
+
+    def needs_update(f):
+        rec = files_state.get(f["path"])
+        if not rec or rec.get("sha") != f["sha"]:
+            return True
+        # md 没变，但引用的图片变了（改了图、删了图）也要重写
+        for img_path, sha in (rec.get("imgs") or {}).items():
+            if blob_sha.get(img_path) != sha:
+                return True
+        return False
+
+    todo = [f for f in files if needs_update(f)]
     log(f"上游命中 {len(files)} 个 md，待处理 {len(todo)} 个")
 
     workers = int(os.environ.get("SYNC_WORKERS", "4"))
@@ -562,14 +596,17 @@ def main():
                 parent = fs.ensure_node(space_id, parent, title)["node_token"]
             node = fs.ensure_node(space_id, parent, node_title(path))
             doc_id = node["obj_token"]
-            data = fs.convert(transform(fetch_raw(path), path))
+            raw = fetch_raw(path)
+            imgs = {p: blob_sha.get(p) for p in image_paths(raw, path)}
+            data = fs.convert(transform(raw, path))
             total = len(data.get("blocks", []))
             if total > MANIFEST.get("max_blocks_per_doc", 8000):
-                return (path, "skipped", {"sha": sha, "skipped": "too_many_blocks"},
+                return (path, "skipped", {"sha": sha, "imgs": imgs, "skipped": "too_many_blocks"},
                         f"! 跳过 {path}：{total} 个块，超过上限")
             fs.write_doc(doc_id, data, fresh=node["node_token"] in fs.fresh)
             return (path, "ok",
-                    {"sha": sha, "node_token": node["node_token"], "obj_token": doc_id},
+                    {"sha": sha, "imgs": imgs,
+                     "node_token": node["node_token"], "obj_token": doc_id},
                     f"✓ {path} ({total} 块)")
         except Exception as exc:  # 单篇失败不中断整体
             return path, "failed", None, f"✗ {path}: {exc}"
