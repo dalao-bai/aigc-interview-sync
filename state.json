@@ -1314,221 +1314,508 @@
     },
     "AI Agent基础/01_AIGC时代AI Agent基础高频考点.md": {
       "sha": "af73f05194f1804ac9a65023e375c6719f7b39b7",
+      "imgs": {
+        "AI Agent基础/imgs/agent-engineering-80-20261014/01_Agent运行时的决策执行与验收.png": "5482d2a07aad85b571843a33e61ee6cafd325b6a"
+      },
       "node_token": "CnLlwbPVEiAMEukHZETctZ5ynFf",
       "obj_token": "MJBndLxQKomJJmxmuH1csucWnzk"
     },
     "AI Agent基础/02_编码Agent与AgentOS工程高频考点.md": {
       "sha": "2bb6a0cba6f60f47423fca640d4b4de136e6a076",
+      "imgs": {
+        "AI Agent基础/imgs/agent-deep-20261125/01_state_recovery_boundaries.png": "4556e7a250b7be703180f8f58a7320dfcffacf19"
+      },
       "node_token": "BGD0wNea3iVEevkNh8xcwVyenDb",
       "obj_token": "TgHDdRR8LotW4BxvHSOcdwaynjd"
     },
     "AI Agent基础/03_Agent设计模式与工作流编排高频考点.md": {
       "sha": "7e008b224ad4081e09236dbb941919088fec94a5",
+      "imgs": {},
       "node_token": "OWN6wAbFJiEcaBkhGnYctjm3n1b",
       "obj_token": "UElUdAw4Qo66CVxNpGbcMk9Qnad"
     },
     "AI Agent基础/04_MCP与A2A协议高频考点.md": {
       "sha": "a0e42eb742930ef122dc20d3c3bfabf50a9c99f0",
+      "imgs": {
+        "AI Agent基础/imgs/agent-deep-20261125/02_protocol_contracts.png": "3d07a4328b8c1c02e30d6f5e6821a86dd3ee8bfb"
+      },
       "node_token": "LWauwzvbuitGVwkpWSUcWLH0ne0",
       "obj_token": "KvwJdfpzPouQPMxCUSNcJIGpn4c"
     },
     "AI Agent基础/05_Agent记忆与上下文工程高频考点.md": {
       "sha": "5d4b66b1d2e595b66d7ce61e4a319ab975c7dbf6",
+      "imgs": {
+        "AI Agent基础/imgs/agent-engineering-80-20261014/04_记忆读写与版本一致性.png": "c75a93f3b7cf0cfab8760c51a28502ef59b922ed"
+      },
       "node_token": "WGQ6wY1ZKipy44kqRjicKV59nif",
       "obj_token": "LFoVdDwGAoXKLIxCcZAcH3NMnwe"
     },
     "AI Agent基础/06_Agent安全评测与AgentOps高频考点.md": {
       "sha": "fbcb0049261b76013ac531ef8b2596b8956ee332",
+      "imgs": {
+        "AI Agent基础/imgs/agent-engineering-80-20261014/05_模型提案到业务效果的检查链.png": "7a9f063a3f004f7fe2f9a438f72d60f4b05d2464"
+      },
       "node_token": "M7RpwXTctiTDSCkjAgNcvqXNnAd",
       "obj_token": "Au1YdyzSCoihRAxZCTPcEFHWn5b"
     },
     "AI Agent基础/07_企业级Agent平台与产品落地高频考点.md": {
       "sha": "4192e4c89ce009ee581a16f965c506dbf1389a13",
+      "imgs": {
+        "AI Agent基础/imgs/agent-engineering-80-20261014/01_Agent运行时的决策执行与验收.png": "5482d2a07aad85b571843a33e61ee6cafd325b6a",
+        "AI Agent基础/imgs/agent-engineering-80-20261014/06_课程预约的确认提交与核对.png": "941a43adfdd4a05613147a04d4760fb8e7edaa90"
+      },
       "node_token": "KzfBw4DQeita9zk8dMoceZWSnAh",
       "obj_token": "X6GqdQBr9oMnfrxI4nmclJFZnVf"
     },
     "AI Agent基础/08_Agent_Harness_Engineering高频考点.md": {
       "sha": "cb50f3022cb21d5b62cef8518d92296a18f301e1",
+      "imgs": {
+        "AI Agent基础/imgs/agent-deep-20261125/03_harness_scopes.png": "514c69cd8438304218b3b60183c91a5b766ed26f"
+      },
       "node_token": "C5Chwx4kSiASDVkKun8cvMZfnpg",
       "obj_token": "Qm1hdtZ4loSAvgxLZuYcElnLn4d"
     },
     "AI Agent基础/09_自进化Agent与多平台运行时高频考点.md": {
       "sha": "7519b685ddc9b0c78c3822703684a66eb6892d37",
+      "imgs": {},
       "node_token": "SqnNwEXpSi9sp6kUxDxc7yxknEh",
       "obj_token": "ZRRCd0nhbo823kxX7YPcv7O2nDh"
     },
     "AI Agent基础/10_Agent_RAG与混合检索工程高频考点.md": {
       "sha": "909c388e2c3c32d78a67ad0323641acc1b360969",
+      "imgs": {
+        "AI Agent基础/imgs/agent-engineering-80-20261014/02_HybridRAG的候选与证据链.png": "4582f41dcc5766588cd38966d3acb83b420318b0",
+        "AI Agent基础/imgs/agent-engineering-80-20261014/03_RAG故障定位与分阶段评测.png": "06140d17dbe9e19f76496c88b5c997e8bb4bcc21"
+      },
       "node_token": "FCiDwCD7PixNIokvVGtc9zmPnWe",
       "obj_token": "KRKvdsmu4oBPrOxmdEacf3jHnTe"
     },
     "AI Agent基础/readme.md": {
       "sha": "8b711ddf32d516b28c71c28c77886a4720159e77",
+      "imgs": {},
       "node_token": "AMruwiYuGiSWDbkErB0cm6IXnxe",
       "obj_token": "WnOBdunCto7A70xOujGcVLSanPe"
     },
     "大模型基础/01_基础概念与概述.md": {
       "sha": "9c5c71d2fda8fc0836e24742236e9ad95f1908fc",
+      "imgs": {
+        "大模型基础/imgs/01-1.png": "dc9447eaf2d5d24ad49f60034d2f6726f4e53598",
+        "大模型基础/imgs/01-10.png": "2758d6ef9d311fdb67045fd54461bf2d2c7db446",
+        "大模型基础/imgs/01-2.png": "408cff1f770755b2583a422f310bfd37b8bdf9d9",
+        "大模型基础/imgs/01-3.png": "7dc40a6f3a48e5e41a1ebfae2c2893a05ae7df8b",
+        "大模型基础/imgs/01-4.png": "2f0e48d5d9b7ebfb9355bb0f62d761434fd38532",
+        "大模型基础/imgs/01-5.png": "b9aace2c5e5af9aa44f0cea6e524e57b5ee6cc92",
+        "大模型基础/imgs/01-6.png": "9c03f8720fed16f6cdc134e2a7093eb64a050450",
+        "大模型基础/imgs/01-7.png": "021934b68e5b6c15fd8d767e7fd04ddd8d63ec71",
+        "大模型基础/imgs/01-8.png": "712cf02a2215ab53ec0c70bfeec099935c98538a",
+        "大模型基础/imgs/01-9.png": "ba542422cb562cad20482b482116623d91eedd1d"
+      },
       "node_token": "UJdEwKb5riUMzbkRJHtct53vnNo",
       "obj_token": "LyE8d7Is1o2aB1xwIJycKsmFnGf"
     },
     "大模型基础/02_模型架构与工作原理.md": {
       "sha": "60378b2f7e5a7cbb11f13d5b5efca51e716c0a6c",
+      "imgs": {
+        "大模型基础/imgs/02-1.png": "76efe8e24b352919b509cfbec660ad3214baf8d9",
+        "大模型基础/imgs/02-10.png": "b57a05ccc544c1d53f276a1c69a5faaf8a7e13e5",
+        "大模型基础/imgs/02-11.png": "3d9dc4cbb0e7f1ab056e0e770e4924422bfa97e6",
+        "大模型基础/imgs/02-2.png": "ee436ba57750226bcc089228f8861787a3190b8b",
+        "大模型基础/imgs/02-3.png": "2ed0411515520f6093e3bc03d10cdae2de43b33d",
+        "大模型基础/imgs/02-4.png": "7502af9200088428b3f85d114d1e4bf2ba234a8f",
+        "大模型基础/imgs/02-5.png": "c6b96a95e33f98d1288d8e126b2780d71d85641b",
+        "大模型基础/imgs/02-6.png": "fddf3890dd06c9ef99efebb7bd478ce9e4969ce2",
+        "大模型基础/imgs/02-7.png": "3db5e9cabd023075e6aeafcc6cad106bc4f83c1a",
+        "大模型基础/imgs/02-8.png": "cd676af2ab9248190d5863a6a036f2177bde6fdc",
+        "大模型基础/imgs/02-9.png": "efcc09751bdacee94abb2f2945b6131f784f3575"
+      },
       "node_token": "PVZ8wpAxminX4rkS085crkr8noc",
       "obj_token": "BZKsdF7FEoPypJxvRE6cAuQgnVe"
     },
     "大模型基础/03_预训练：训练与数据处理.md": {
       "sha": "591db1b0d519b59425cf8dcab7e881282f514c33",
+      "imgs": {
+        "大模型基础/imgs/03-1.png": "ed900e5fc29a67d1885ec7d0832e083943201376",
+        "大模型基础/imgs/03-10.png": "555937306f37433a445a43181f246f7f345db213",
+        "大模型基础/imgs/03-11.png": "2c191abb1e86071fd1057b0284f5c3c2fa084e72",
+        "大模型基础/imgs/03-2.png": "3d0543d925c2635b27ba22e192b7519be2ad936e",
+        "大模型基础/imgs/03-3.png": "7228be472ae53efd2fc44ffb494d577ca18310d3",
+        "大模型基础/imgs/03-4.png": "a4c412ad13b857a3a962c948b46409bf1df10ea9",
+        "大模型基础/imgs/03-5.png": "1e352ff2e01a980c6621023ac0a00a2380b65a07",
+        "大模型基础/imgs/03-6.png": "9ea85205aa38a6db7f033101025d37a6d452d210",
+        "大模型基础/imgs/03-7.png": "d9a853b0c82a68814ee53b92b4c503e113d3b92e",
+        "大模型基础/imgs/03-8.png": "210cc2ecf0fb08a55d85f602138ea12f56e8a200",
+        "大模型基础/imgs/03-9.png": "a5ba37a6406400a1b06c9de93706ecd41bc220e7"
+      },
       "node_token": "Mbchwon29iEdSUk4AD2cGY04nab",
       "obj_token": "LrDxdCFwDo5Ziixtttbcegscn7e"
     },
     "大模型基础/04_后训练：微调与对齐.md": {
       "sha": "f9a3fb86ad1fdce36c709d78d7fa36a0df252cce",
+      "imgs": {
+        "大模型基础/imgs/04-1.png": "6c3c2c94c77553ec08e62c8108b4c3a9a9995c0d",
+        "大模型基础/imgs/04-10.png": "c0a436502e33470825daa03b853a3f2fc31bb47e",
+        "大模型基础/imgs/04-2.png": "eead0bf1a9b72bd4d4907a3f56ebd024bf48c9cc",
+        "大模型基础/imgs/04-3.png": "e03858c015606f177b35577456df6ed130500045",
+        "大模型基础/imgs/04-4.png": "af7573188a7ac160080949f8a13162d18ccf8c9a",
+        "大模型基础/imgs/04-5.png": "1d04d459502ff44ede7898c07708c38a5aa948a8",
+        "大模型基础/imgs/04-6.png": "96f98fb5f75835d38d6f1c5e147e5665abf1bd66",
+        "大模型基础/imgs/04-7.png": "c3cc49ac4a49078a9b97183b6009544018fa3768",
+        "大模型基础/imgs/04-8.png": "232a2d685e27daac626ec82cd8235b84ee51a607",
+        "大模型基础/imgs/04-9.png": "6adb20af1807fb39faf4f239ced2fcbd98f7e5bd"
+      },
       "node_token": "Cw0fwTQHliwDFekhcUQc8dKwnTe",
       "obj_token": "CsFVd6JZkonq19xU8Jkc1nYbnbg"
     },
     "大模型基础/05_提示工程：应用大模型的高级方法.md": {
       "sha": "4332af451d97c55162329002754a69d701ec3c4a",
+      "imgs": {
+        "大模型基础/imgs/05-1.png": "7d6f8fd2fb0ff549130e51327b5cfeb6760daf68",
+        "大模型基础/imgs/05-10.png": "a766b42b69b79af4b79fc867ba7722c3c8bcf051",
+        "大模型基础/imgs/05-11.png": "e6e0edea220ceec779c48e6fd19a00f2559d7862",
+        "大模型基础/imgs/05-12.png": "b90c9654c67bd795039053abec0c45ae35bc9fad",
+        "大模型基础/imgs/05-2.png": "e3eb7ce96d9143d0046d740b85c0071d7ed09eae",
+        "大模型基础/imgs/05-3.png": "6cbf568b16cf5ee2ae7b45813324f23f79b37e5e",
+        "大模型基础/imgs/05-4.png": "cc27056119cf4d88e942a3b055b9dad959352c44",
+        "大模型基础/imgs/05-5.png": "251551d5905a58a559b2c49fc479412928f9d7be",
+        "大模型基础/imgs/05-6.png": "ed188e12ecb2e2aaac9eb3d248108a1a0ddcbbb1",
+        "大模型基础/imgs/05-7.png": "5236ab8c96bee02a2aafb363f59a41dbc868b667",
+        "大模型基础/imgs/05-8.png": "41f39cf0c5a30607aa8239df7c3a93c5a060a75e",
+        "大模型基础/imgs/05-9.png": "eb1b07bac5830dca8b6a23f4fd762dc611aadd8e"
+      },
       "node_token": "AGtbweu3Vi2F1okzxBycTSRInyd",
       "obj_token": "GJlcdjJaPo9aOUxHzdjcWay5nmc"
     },
     "大模型基础/06_模型评估：多维评估大语言模型.md": {
       "sha": "1e87d88c0160313040079e7cfc0ade7cdcb89dde",
+      "imgs": {
+        "大模型基础/imgs/06-1.png": "0cdda8c262062dcb8cbcead170a5eeb44a8fcc29",
+        "大模型基础/imgs/06-2.png": "5fe0f657f8856c8783c0d959dced2f520b27380b",
+        "大模型基础/imgs/06-3.png": "09d83b657be0017c5ffbba09b9452d5a63678111",
+        "大模型基础/imgs/06-4.png": "d8ca5995875d0a6ecd92a726d58e8b5c58debdec"
+      },
       "node_token": "Ud5Zw45K8i6xB6kBDr2ceaVCnGc",
       "obj_token": "WRTIdBfi6oeUo5xRUbHckPFbnbf"
     },
     "大模型基础/07_模型拆解：跨周期技术拆解.md": {
       "sha": "4b3190265d3d1f911aeefa2d8ee37d8a644f6c09",
+      "imgs": {
+        "大模型基础/imgs/07-1.png": "a95c87a57210456da3199a2300bd5e11867e28cf",
+        "大模型基础/imgs/07-2.png": "dc4428b30f5df1a13d85b8ddec60c1c8b0b3f900",
+        "大模型基础/imgs/07-3.png": "e9f2686a2cb5c5bec2c281a606421cdb7ebfb6c3"
+      },
       "node_token": "SB3RwnIzciydjPkIUiFcLgOmn3g",
       "obj_token": "J1wvdu0Vwo1zvIxJs5xcsNRLnBh"
     },
     "机器学习基础/readme.md": {
       "sha": "c4f18ed8fd3cd81f3fe6695ab1401d1ae980302a",
+      "imgs": {},
       "node_token": "KB2XwH6LLi6cgLk8iancfrqTnz7",
       "obj_token": "L6tedLfpNoDbP1xaWXFcnVqBnpf"
     },
     "机器学习基础/损失函数知识点.md": {
       "sha": "4b3f07db61fd0dd0abc23548a31381adba32ecdd",
+      "imgs": {
+        "机器学习基础/imgs/regression_losses.png": "6da724f63c41a556dc85401ed34867a8dfd950f7"
+      },
       "node_token": "D0VnwmPSlibZuGkWUoycMpFbnzd",
       "obj_token": "FnFcdz7zRoFOrwxsTWOcysAWnvd"
     },
     "机器学习基础/机器学习优化方法知识点.md": {
       "sha": "8edc60710dbd4e9c5b0c66ebd22193ab18a1edc0",
+      "imgs": {
+        "机器学习基础/imgs/l1_l2.png": "689c01467170a34f4806086c99f23446035ec097",
+        "机器学习基础/imgs/saddle.png": "f31642d228546d5945acce6b0b764a607d7b2308"
+      },
       "node_token": "Qo97w6GGji7p7BkiFlTcaFasnsb",
       "obj_token": "ZTsUdRUJ9oV2UGxESuQc7cQYn4g"
     },
     "机器学习基础/机器学习基础概念知识点.md": {
       "sha": "e14df315073e7e8356a5fe8cc6f959dc01c6d9e4",
+      "imgs": {
+        "机器学习基础/imgs/data_boundaries.png": "5ef0f0acb8317a2834c78638fa4181d3b1d5af74"
+      },
       "node_token": "DB5WwBa0YidQG6kK3C1cgabtnZG",
       "obj_token": "W3pFdN4HNolKWvxhwnscndhUnMI"
     },
     "机器学习基础/机器学习工程与时序预测知识点.md": {
       "sha": "5a91f09b5693dd399b1c788ce34f806ed643bdb7",
+      "imgs": {},
       "node_token": "CWr2wxGCAicTjUkgMuicy1Eynyc",
       "obj_token": "NrpJdViQioXaYJxVUgXcQ5son7e"
     },
     "机器学习基础/模型评估知识点.md": {
       "sha": "d7e4fc5ed45c379ec153152da63c1972bfdbb267",
+      "imgs": {
+        "机器学习基础/imgs/roc_pr.png": "c67f4f85ebfea569580fc8e223946fcf43738712"
+      },
       "node_token": "CZ0rwQ801iMWvnkN04ucVZ8xnKb",
       "obj_token": "EgtLdZGllo3fF6xL7qkc2b70nOd"
     },
     "机器学习基础/经典机器学习算法知识点.md": {
       "sha": "ae2ead4facf2927ed7eb738fe1317f76438312c9",
+      "imgs": {
+        "机器学习基础/imgs/svm_margin.png": "7aa038c7c71038076e1d61f3798159167e1e41fd",
+        "机器学习基础/imgs/tabular_icl.png": "3e8c00d5229f43b6536c54094762541eb3b240db"
+      },
       "node_token": "LtJVw8B15inC5AkpVdFc0utfnZg",
       "obj_token": "WPO4dspQBoJyuXxVJ3Oc0xSinId"
     },
     "模型部署基础/readme.md": {
       "sha": "b660e10ab63da01db4f6a41f973a4dc67b7e4a58",
+      "imgs": {},
       "node_token": "R1kBwLTd2iDvlXksaF4cLRgtnhh",
       "obj_token": "TwQKdv5sMo4BqSxoUIscsu5Jnfb"
     },
     "模型部署基础/大模型部署.md": {
       "sha": "4c5fbb440ee1d98961810dfc7bba90025cec25bd",
+      "imgs": {
+        "模型部署基础/imgs/Efficient_Router.png": "a05d978f9ce506dfd8c0fc3eb6809de7ef538c94",
+        "模型部署基础/imgs/Efficient_Router2.png": "99800768fbb8b104d98b54657ce05cbad433d74a",
+        "模型部署基础/imgs/Efficient_Router3.png": "1625326dfef865f8001e2eee9f7aaee91c89896a",
+        "模型部署基础/imgs/Efficient_Router4.png": "f7d5ab6d78c8e7eeaaecb915ce75621cdcdb9fec",
+        "模型部署基础/imgs/Flash-Attention.png": "ac9822ad0d75c0e8f13e5032370894cabad14cf5",
+        "模型部署基础/imgs/MQA.png": "7ee838ddef96854cfb59b5a3dcf4277ef102b9ac",
+        "模型部署基础/imgs/Router.png": "84c2b763d74857e4bf48689e153a04b7c784d959",
+        "模型部署基础/imgs/SGLang_RadixCache.png": "c5dab00209f72f3f79cec2f2b87bedf82b28d48e",
+        "模型部署基础/imgs/SGLang_backend.PNG": "f21abe48e9538a2823e8aa09b937eea53b3ec03e",
+        "模型部署基础/imgs/SGLang_generate.PNG": "d29cdd91b909290acc009469f91aac9289f2228a",
+        "模型部署基础/imgs/SGLang_generate_frame.png": "9763ad7818da34480a9f5f2756cac8c797f24351",
+        "模型部署基础/imgs/TokenAttention1.png": "38b744314cbf6c78c3ddd39aec64781124139a59",
+        "模型部署基础/imgs/TokenAttention2.png": "75031637ba80fe1f1aee2da96e9ef31a99b1181b",
+        "模型部署基础/imgs/TokenAttention3.png": "2112516260595eeb6a8b807fb2cd945c8610c979",
+        "模型部署基础/imgs/TokenAttention4.png": "4a09e72f1b3fbfb2f2813cc3fdef48b7508e94e6",
+        "模型部署基础/imgs/TokenAttention5.png": "24c59fef3293e831590e6fee0565e29185dd354f",
+        "模型部署基础/imgs/Visual_Cache_Manager.png": "2e0ba1e2a6b0aa3d965b017f0137716304f65000",
+        "模型部署基础/imgs/batching.png": "9c647f12dce1b300885c5b2adbda2e8f85852e26",
+        "模型部署基础/imgs/block-table.gif": "47896dfdcdceff8b15d2c34eb0e58fa593964d7b",
+        "模型部署基础/imgs/continuous_batching.png": "701282c6d77454385f7f8fcef7a3f3c3177ecd8b",
+        "模型部署基础/imgs/evalscope.png": "de4fdaaa2f7d76360c8b551f8315845dcb9f2111",
+        "模型部署基础/imgs/http_server.png": "c18a0e6091ad67faa49de7e9005ea3232f7a71d1",
+        "模型部署基础/imgs/lightllm.png": "fa1c5cadb7883e338a47300ec51ca959db2bec0c",
+        "模型部署基础/imgs/llm-inference.jpg": "5beb6a64b0e1c906fa1810c66dabbcfadaff3244",
+        "模型部署基础/imgs/model_backend.png": "ff6ab128922543583f1951db5eb839808cd1517c",
+        "模型部署基础/imgs/page-Attention.gif": "9fccd0360568e8a4747af5cd6aea8627f06729ba",
+        "模型部署基础/imgs/scheduler.png": "7baffefe83342ddccbdac5c9c5da9803e390688f",
+        "模型部署基础/imgs/vllm-block.png": "fa67977df8f2854598a42e35dcbde3d527d215a0",
+        "模型部署基础/imgs/vllm-block2.png": "44d73b1808533d35c05c3f0c02aaca8e335ecce0",
+        "模型部署基础/imgs/vllm-block3.png": "b2e72b4df5edfb852e2196fd3922005f6d55a794",
+        "模型部署基础/imgs/vllm-engine.png": "0186f59c545ff69215f82a20ec39b496dcd50587",
+        "模型部署基础/imgs/vllm.png": "153ca0dc78f4b185ec225e068716ebf2eff1c2e7"
+      },
       "node_token": "TMkYwHndliEdMIkU9VXcl7Z0nFb",
       "obj_token": "KiPsdeuTCoAxv4xh6dWcquZbnUh"
     },
     "模型部署基础/推理框架知识点.md": {
       "sha": "414d84b9bf8b7778cdcf1975b98acb45a73b522a",
+      "imgs": {
+        "模型部署基础/imgs/triton.png": "b03827d019a4a03b6f9d69489ec7711e05987618"
+      },
       "node_token": "BzI1wL9kQizupwkfNNzcF1GXn1c",
       "obj_token": "Hpiqd5UFooAnD0xW53wcN7Jhn5w"
     },
     "模型部署基础/数据处理知识点.md": {
       "sha": "113c91b04fc22b45495d73c040bc300e39415b0a",
+      "imgs": {},
       "node_token": "RVTnwVoL1iOKUbk5T3FcLKdNnAb",
       "obj_token": "HJlwdMDy2oF4Btxg72DckDg5npm"
     },
     "模型部署基础/模型压缩知识点.md": {
       "sha": "eab2efa4170527f34758f4da3f8508cfc2d98fe5",
+      "imgs": {},
       "node_token": "RBSpw55fniYZuQksmaocRk5VnZc",
       "obj_token": "RxIIdGm1CoZeNsx5exccs0AjnFf"
     },
     "模型部署基础/模型部署基础概念.md": {
       "sha": "f5646ed047d3584c88faa016c6010da37d50c81e",
+      "imgs": {
+        "模型部署基础/imgs/GPU和CPU架构对比.jpg": "9d10b8753267a377522071ababef06b251de6237",
+        "模型部署基础/imgs/SD模型-diffusers结构.png": "4b88784f3402d7e9b38632ff1aa7c04a762d59f2"
+      },
       "node_token": "UERtwJGzciCsU6klQg1c00K7ndg",
       "obj_token": "FmSFdf0iEoe5YdxtbDScSGtwnXf"
     },
     "模型部署基础/自定义算子实现.md": {
       "sha": "63f11a6340d6e10fea35022cfac339ed58ecbb8a",
+      "imgs": {},
       "node_token": "NRiUwSKRiicb0GkCSZjcsQiknwu",
       "obj_token": "KRTldAZIRoehdLxZDD4c0nrInVf"
     },
     "模型部署基础/边云端部署知识点.md": {
       "sha": "43b1d54c36aeca6af2734daf526f42a5f6515fc7",
+      "imgs": {
+        "模型部署基础/imgs/ray.png": "320c6a066682352601a435d23969f1738337a923",
+        "模型部署基础/imgs/ray_scheduler.png": "a08cfe898cbda7a8c792cfc8fad25a0fc88dda98"
+      },
       "node_token": "HPJfwUs7DiCQrukMr3ycRTzfnwg",
       "obj_token": "Ulpcdrz9joLiq1xMKsAcmfoPnte"
     },
     "模型部署基础（精华版）/6.1推理部署综述.md": {
       "sha": "21ce1b503e13d21ac0a198c4c8c29a7f8d398597",
+      "imgs": {
+        "模型部署基础（精华版）/imgs/bottleneck-flow.png": "24772457d67bba058c68c911c3347d4ee11e1070",
+        "模型部署基础（精华版）/imgs/continuous-batching.png": "fdf74a157427b829c2ce0e6d90304fc1e5716e94",
+        "模型部署基础（精华版）/imgs/deployment-pipeline.png": "d8c4167dde1e6336b07c4f7f0e1ff1ef977c31ac",
+        "模型部署基础（精华版）/imgs/distillation.png": "13b2178702a1a9002cb46d3ab729cc013f7e507d",
+        "模型部署基础（精华版）/imgs/infer-framework.png": "28bf9bda163ff803f56804f97966b3578494e41f",
+        "模型部署基础（精华版）/imgs/infer-modules.png": "fa8ba8ba75cf1a5290073d9afeabb45e93eab417",
+        "模型部署基础（精华版）/imgs/kv-cache-management.png": "3443021cfc175917a199282ff78c58a36b281225",
+        "模型部署基础（精华版）/imgs/latency-distribution.png": "60879e37f53bb463bf782b232d3b0ac9e07f9b24",
+        "模型部署基础（精华版）/imgs/llm-memory-breakdown.png": "6790d9607ac094499db6d722bcf9e3fc75914e97",
+        "模型部署基础（精华版）/imgs/llm-optimization.png": "e6a6b0e5ca75799730125d941350811a716ceee6",
+        "模型部署基础（精华版）/imgs/llm-timeline.png": "16194cda063ac258de19770f2c5cae60dcb156f6",
+        "模型部署基础（精华版）/imgs/model-compilation.png": "f3ea3ea08c38f56324e036544e737d8a08c90d52",
+        "模型部署基础（精华版）/imgs/model-compression.png": "3034f8299377b70fb8f1ebfa9fcce88f2b0de693",
+        "模型部署基础（精华版）/imgs/operator-fusion.png": "b6d7a2006474a6a11dfa48bfdd30a9e4371657e4",
+        "模型部署基础（精华版）/imgs/performance-optimization.png": "e9fe235f8f6f077829e64363904fead485f7a38d",
+        "模型部署基础（精华版）/imgs/quantization-mapping.png": "efdd11f028e2c1ae15a6295e2355b276a04ee61a",
+        "模型部署基础（精华版）/imgs/roofline.png": "97d0b2d54e33897f4e637d094103e2a55d9545a2",
+        "模型部署基础（精华版）/imgs/service-architecture.png": "8bed92be2188672c1431fbe0ad2903f65b5369e0"
+      },
       "node_token": "OFFKwpKAdiZwQykBQJIcylrSn4N",
       "obj_token": "VepBdzX0LoaAXaxNQuucIAxmnCf"
     },
     "模型部署基础（精华版）/6.2传统模型部署：ONNX与TensorRT.md": {
       "sha": "6e41e9e5607d2e253c490a1c4d0ee55a6168c34c",
+      "imgs": {
+        "模型部署基础（精华版）/imgs/four-ir-comparison.png": "0eccbddf1914c19af3781181e3ed77f0d370325b",
+        "模型部署基础（精华版）/imgs/onnx-internal-structure.png": "cf46df29df7201892224ffaf9ca682f6d8e4e3e6",
+        "模型部署基础（精华版）/imgs/onnx-runtime-ep-architecture.png": "da0096be26524b2ced67af2a717d4be1b322f8db",
+        "模型部署基础（精华版）/imgs/operator-fusion-comparison.png": "2d7160b604ab5dcd8333b0a2599d4785fddb469b",
+        "模型部署基础（精华版）/imgs/tensorrt-build-runtime-pipeline.png": "514fb3d54e09937bd4caa654d63ccbf49e426a6a",
+        "模型部署基础（精华版）/imgs/tensorrt-optimization-profile.png": "3f70ad497fe1031b4e3a8cdaf8ffb7e91770e8f8",
+        "模型部署基础（精华版）/imgs/triton-dynamic-batching-timeline.png": "6595bfdccc7f7e63ce6ae4c6c0a9727343223693",
+        "模型部署基础（精华版）/imgs/triton-repo-to-gpu-mapping.png": "8804317f84d656147a61dbd447d4f3e7e070919b"
+      },
       "node_token": "NApWwncJqi5DcRkEScMcbogLnId",
       "obj_token": "Ub3mdWww4oT9QlxcTGHc9pvUnPg"
     },
     "模型部署基础（精华版）/6.3大模型部署技术.md": {
       "sha": "710bfe2a5cf6243dc184750caf81b5bc4d8aeff9",
+      "imgs": {
+        "模型部署基础（精华版）/imgs/awq-activation-aware.png": "6fda90fbd08692c731100bccae4345f60df8ea23",
+        "模型部署基础（精华版）/imgs/continuous-batching.png": "fdf74a157427b829c2ce0e6d90304fc1e5716e94",
+        "模型部署基础（精华版）/imgs/dp-tp-pp.png": "3ef99214afa11017f09fbf40ffec3c1252c3f0bb",
+        "模型部署基础（精华版）/imgs/eager-vs-cuda-graph.png": "a5442043a9e6c918f28bd88205975121f6d4032b",
+        "模型部署基础（精华版）/imgs/flash-attention.png": "1e576e887880b0e50e0158a327de4bfbc9cb02f9",
+        "模型部署基础（精华版）/imgs/mha-mqa-gqa.png": "246d85415ab942c8c415a69228b6c2eacd263889",
+        "模型部署基础（精华版）/imgs/oom-troubleshooting.png": "759ee07f2e866d33814ced870b5fb7e2d617ac05",
+        "模型部署基础（精华版）/imgs/pagedattention.png": "ef51703f2a3a9c85c6ff58601d29701a91c1f7a1",
+        "模型部署基础（精华版）/imgs/pd-disaggregation-current.png": "f470f4e9b1d6f56fb605308f8cbd3054ae6fb43b",
+        "模型部署基础（精华版）/imgs/prefix-caching-vs-radixattention-v2.png": "31e9da26a6a3a518d0309b9eb1aa0b8af83bcc3e",
+        "模型部署基础（精华版）/imgs/sglang-overlap-scheduler.png": "b6e1c136e7cc9d9badc3d03be4a0d2a87d6a3fa4",
+        "模型部署基础（精华版）/imgs/speculative-decoding.png": "9924873f80113aca8e7dae678952db56a2d71b3c",
+        "模型部署基础（精华版）/imgs/vllm-current-architecture.png": "9093433f6d4cca24e21e62b7666bf9e21787b6fc"
+      },
       "node_token": "AdW5wuvFti3WCHk6fBUcca2WnQe",
       "obj_token": "IEgJdDWUIoZbg3xqhUUcqOiOnEg"
     },
     "模型部署基础（精华版）/6.4性能分析与调优工具.md": {
       "sha": "82e558ebe313963feb98b49c5c81e1a81d62829e",
+      "imgs": {
+        "模型部署基础（精华版）/imgs/cuda-graph-compare.png": "25a9c4b1e49ea5925b4c4ef95213022a7f8365fb",
+        "模型部署基础（精华版）/imgs/nsys-sync-timeline.png": "0549bffcae31c6f385d0b53384f0187cf0301741",
+        "模型部署基础（精华版）/imgs/pahov-loop.png": "06512c9a81c8ad34bbbc56816fd852289cba9c2e",
+        "模型部署基础（精华版）/imgs/pipeline-overlap.png": "9d492e57e1ca7a2ebf858fb2b15883b674111796",
+        "模型部署基础（精华版）/imgs/profiling-tool-layers.png": "9e1502e8d760093a057e9e5aaeb63c93a47f64f6"
+      },
       "node_token": "Xnezwi0j7il4r7kiKhLcM7cknde",
       "obj_token": "Fy4WdNZ68o9DW3xySUmcS9yVnHg"
     },
     "模型部署基础（精华版）/README.md": {
       "sha": "48e3bbe7f51359f127a098ef1b431a8154fa2090",
+      "imgs": {},
       "node_token": "UrIVw9L3ai2Yx1kHB6YcNINOnkd",
       "obj_token": "VAmdd3Kwqo2FWPxHynccfUwingb"
     },
     "深度学习基础（精华版）/01_机器学习基础.md": {
       "sha": "052af95781cc2daae5f35a98d31d097bae60c225",
+      "imgs": {
+        "深度学习基础（精华版）/imgs/ch_01/图1-1.png": "96ca127498ceb3fe4ebd8c993b618ff579ee8e27",
+        "深度学习基础（精华版）/imgs/ch_01/图1-2.png": "0de6c1aaa0a5b388ca6ac2d5ebeee4761b78c3e1",
+        "深度学习基础（精华版）/imgs/ch_01/图1-3.png": "f3c8885370803b4becb79fc708c2350717a5de2c",
+        "深度学习基础（精华版）/imgs/ch_01/图1-4.png": "ffc812817d850d22f01c89b5980dbfeda29c442b",
+        "深度学习基础（精华版）/imgs/ch_01/图1-5.png": "e954f3a55408b4cf8c7d36b6523c4c06db960c26",
+        "深度学习基础（精华版）/imgs/ch_01/图1-6.png": "7939727b004524cbc87fe7764f4d593fa890cd02"
+      },
       "node_token": "UwIgwet2yia3SPklxO1cWdmlnvf",
       "obj_token": "XpTMdaqG2onNClx1NFBcb1iknVd"
     },
     "深度学习基础（精华版）/02_深度学习基础.md": {
       "sha": "5902d56ad06230c802f2e0aee0d945f2819c5a39",
+      "imgs": {
+        "深度学习基础（精华版）/imgs/ch_02/图2-1.png": "789297dec0e2de9bc518e9762e56d6aa40c77988",
+        "深度学习基础（精华版）/imgs/ch_02/图2-2.png": "135b0f9a6ecb4c5e4f0bd546597170ec15f6b2d5",
+        "深度学习基础（精华版）/imgs/ch_02/图2-3.png": "7ce38501624cc8d53f2ffafabd98758ed614618f",
+        "深度学习基础（精华版）/imgs/ch_02/图2-4.png": "a8e74d0ed48efa618b836ab1da65dddc94267f90",
+        "深度学习基础（精华版）/imgs/ch_02/图2-5.png": "6adbd35d34ee06a3be51f6d1045ec75d98d07941",
+        "深度学习基础（精华版）/imgs/ch_02/图2-6.png": "2a17bef73e7c054176bb273cfb307199f8a5f065",
+        "深度学习基础（精华版）/imgs/ch_02/图2-7.png": "1b2f412cd546f49b17485cfb2700af69e85235e5"
+      },
       "node_token": "W6jLwOhjkiLbG9k7faMckWSQnKh",
       "obj_token": "QGDddTtS2oD1JHxycqQcjc6HnYe"
     },
     "深度学习基础（精华版）/03_深度学习网络架构.md": {
       "sha": "fc53f540a0fb9e46746a5382526b060aeb34d008",
+      "imgs": {
+        "深度学习基础（精华版）/imgs/ch_03/图3-1.png": "8d7e2a2bf9a6d7856d9835b3f2912998349f52de",
+        "深度学习基础（精华版）/imgs/ch_03/图3-10.png": "69d4d666690c3044413910f28dc0424a563d7278",
+        "深度学习基础（精华版）/imgs/ch_03/图3-11.png": "3c6e78c24a26ebec85cb692ad47137e12a8e6cbe",
+        "深度学习基础（精华版）/imgs/ch_03/图3-12.png": "cc00bab52d11d06421d9b8fc234edb46aeb1eafa",
+        "深度学习基础（精华版）/imgs/ch_03/图3-13.png": "7c415e427006307b4cf29974ff8dd5a7d7408350",
+        "深度学习基础（精华版）/imgs/ch_03/图3-14.png": "57b93fcf135e76f2d9d61e3ae16ca41e677651f3",
+        "深度学习基础（精华版）/imgs/ch_03/图3-15.png": "8ae64c9e790605471811b5b7c492305dc5255e8c",
+        "深度学习基础（精华版）/imgs/ch_03/图3-16.png": "41be6890e5e3bc06d654b2946b1ef6f5581a06a8",
+        "深度学习基础（精华版）/imgs/ch_03/图3-17.png": "120072cfc7bbac3e710f373a8ffb907885f6534f",
+        "深度学习基础（精华版）/imgs/ch_03/图3-18.png": "fa82654bb5d05bab3052b3589f9994dfa48ded84",
+        "深度学习基础（精华版）/imgs/ch_03/图3-19.png": "95269671893eb7505cfd4e7e35a74f356ee76c63",
+        "深度学习基础（精华版）/imgs/ch_03/图3-2.png": "bb01d9f8f53f2ccc0848287f76b259503c4b168e",
+        "深度学习基础（精华版）/imgs/ch_03/图3-20.png": "7a51691d5b4b73ce796dc783ce307d846cb7c043",
+        "深度学习基础（精华版）/imgs/ch_03/图3-22.png": null,
+        "深度学习基础（精华版）/imgs/ch_03/图3-3.png": "3ccff317a217b1e402cd9b16e05c8dba5581915d",
+        "深度学习基础（精华版）/imgs/ch_03/图3-4.png": "833cf818b00429fae70558f8c07adc1bae738fb7",
+        "深度学习基础（精华版）/imgs/ch_03/图3-5.png": "74a9027a571fd2ff06a88bf0a78c3b789724dadd",
+        "深度学习基础（精华版）/imgs/ch_03/图3-6.png": "f868c4d5579be7c6268ffe4e97b5f826c58a2ca3",
+        "深度学习基础（精华版）/imgs/ch_03/图3-7.png": "193a1c5a0596fade41e0f35ba8e792e0baf7aabd",
+        "深度学习基础（精华版）/imgs/ch_03/图3-8.png": "5942b13f4a0fddcdf5feb9e342c11afa5db45eb9",
+        "深度学习基础（精华版）/imgs/ch_03/图3-9.png": "7c21816ef37f38b26fb7841b8b77beb3f4ffc4b9"
+      },
       "node_token": "ZF6hwKzjEiLuEYkGGJvc6bGRnYf",
       "obj_token": "GJoUdE0WuoyHY4x8BR3c7t93nPi"
     },
     "深度学习基础（精华版）/04_模型训练与优化.md": {
       "sha": "7a311f649fc7e43ea757840c90473a9c4c314cc7",
+      "imgs": {
+        "深度学习基础（精华版）/imgs/ch_04/图4-1.png": "1edbd4e740227b39d45c4c43fd664d6f8b105d37",
+        "深度学习基础（精华版）/imgs/ch_04/图4-13.png": "db576acc2531201bd3cc448d872b7cd8a0d1716a",
+        "深度学习基础（精华版）/imgs/ch_04/图4-3.png": "b1e62e9ee4b45ced60820f984c5c94cb9f7d8762",
+        "深度学习基础（精华版）/imgs/ch_04/图4-4.png": "781a4ab9d06398738c1e34bd02be2f36f2e4b1e3",
+        "深度学习基础（精华版）/imgs/ch_04/图4-5.png": "fdf91822059c1d00a6fe2544db9d272be86a2419",
+        "深度学习基础（精华版）/imgs/ch_04/图4-6.png": "1890368298aef57a6b1f0d607cc0f19c3b881ada",
+        "深度学习基础（精华版）/imgs/ch_04/图4-7.png": "43f352a6e9113e53a301b558f1b1188ebcb2f3cf",
+        "深度学习基础（精华版）/imgs/ch_04/图4-8.png": "5f22a0b1bc6c3046b22d33c6b5b2089e6d8bb24a",
+        "深度学习基础（精华版）/imgs/ch_04/图4-9.png": "c90983e6878afad57d6cdeb34126ed7ca19071ac"
+      },
       "node_token": "QtmswidZli8WT6kDHcscv8uinWc",
       "obj_token": "B4rDdeOtvoQKqHxczjTctHkOn7d"
     },
     "深度学习基础（精华版）/05_深度学习框架与工具.md": {
       "sha": "7bcd530adda4e6268ac46ce9445204945cf57093",
+      "imgs": {
+        "深度学习基础（精华版）/imgs/ch_05/图5-1.png": "6426fc4b5656c2c62faace5df6730d0f6bc725f7",
+        "深度学习基础（精华版）/imgs/ch_05/图5-2.png": "7d8a0cdd674827c030270b4ed8e411e45d65aa44",
+        "深度学习基础（精华版）/imgs/ch_05/图5-3.png": "8d3b6e9030bc503913af1c6d8e28af44f15b4830",
+        "深度学习基础（精华版）/imgs/ch_05/图5-4.png": "127b3505d2f43c40a2382b31e41837cd7cdd90bf",
+        "深度学习基础（精华版）/imgs/ch_05/图5-5.png": "5df708e5b13821afd5e71951b4c7fa80766c2919",
+        "深度学习基础（精华版）/imgs/ch_05/图5-6.png": "0518c5c0adec78295b002933546a6122a43bb563",
+        "深度学习基础（精华版）/imgs/ch_05/图5-7.png": "5cc2aa30f0fa9ccb903ad56f6a6412d91020d17e",
+        "深度学习基础（精华版）/imgs/ch_05/图5-8.png": "9c8100f93b48b6dfa9af5cede06afc466ce8ae7b"
+      },
       "node_token": "LGm7wRX2XiX0wOk7Sgwc4XUinjh",
       "obj_token": "Yz40dQDkBonWr1xMsmrcd6S6nRd"
     },
     "深度学习基础（精华版）/README.md": {
       "sha": "f5f6401acaf65eeb6d75c6be816c724eed2dee8f",
+      "imgs": {},
       "node_token": "YqFZwIF53iXmwwkw6p5c577Unpq",
       "obj_token": "PUkGdw4SSoNwomxCgsCcWgfOnLc"
     },
