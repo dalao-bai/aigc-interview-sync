@@ -90,9 +90,82 @@ def fetch_raw(path):
 
 # ---------- 内容改写 ----------
 
-IMG_MD = re.compile(r"!\[[^\]]*\]\([^)]*\)")
-IMG_HTML = re.compile(r"<img[^>]*>", re.I)
+IMG_MD = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)(\s+\"[^\"]*\")?\)")
+IMG_HTML_SRC = re.compile(r"(<img[^>]+src=[\"'])([^\"']+)([\"'])", re.I)
 REL_LINK = re.compile(r"\]\((?!https?://|mailto:|#)([^)\s]+)(\s+\"[^\"]*\")?\)")
+BLOCK_FORMULA = re.compile(r"\\\[(.+?)\\\]", re.S)
+INLINE_FORMULA = re.compile(r"\\\((.+?)\\\)", re.S)
+FENCE = re.compile(r"^\s{0,3}(```|~~~)")
+SIZE_CACHE = {}
+
+
+def split_fences(md):
+    """按围栏代码块切段，返回 [(是否代码段, 文本)]，代码段原样保留。"""
+    segs, buf, in_code = [], [], False
+    for line in md.split("\n"):
+        if FENCE.match(line):
+            if not in_code:
+                if buf:
+                    segs.append((False, "\n".join(buf)))
+                    buf = []
+                in_code = True
+                buf = [line]
+                continue
+            buf.append(line)
+            segs.append((True, "\n".join(buf)))
+            buf, in_code = [], False
+            continue
+        buf.append(line)
+    if buf:
+        segs.append((in_code, "\n".join(buf)))
+    return segs
+
+
+def raw_url(path, target):
+    repo = MANIFEST["upstream"]["repo"]
+    branch = MANIFEST["upstream"]["branch"]
+    resolved = posixpath.normpath(posixpath.join(posixpath.dirname(path), target.split("#")[0]))
+    return f"https://raw.githubusercontent.com/{repo}/{branch}/" + requests.utils.quote(resolved)
+
+
+def image_ok(url):
+    """太大的图或 404 的图不插图片块，改成文字链接，避免文档里留空图。"""
+    if url in SIZE_CACHE:
+        return SIZE_CACHE[url]
+    limit = MANIFEST.get("images", {}).get("max_mb", 10) * 1024 * 1024
+    ok = False
+    try:
+        r = requests.head(url, timeout=30, allow_redirects=True)
+        size = int(r.headers.get("content-length", 0))
+        ok = r.status_code == 200 and 0 < size <= limit
+    except Exception:
+        ok = False
+    SIZE_CACHE[url] = ok
+    return ok
+
+
+def rewrite_images(text, path):
+    if not MANIFEST.get("images", {}).get("enabled", True):
+        return IMG_MD.sub("", IMG_HTML_SRC.sub(r"\1\3", text))
+
+    def md_repl(m):
+        alt, target = m.group(1), m.group(2)
+        url = target if target.startswith(("http://", "https://")) else raw_url(path, target)
+        if image_ok(url):
+            return f"![{alt}]({url})"
+        return f"[图片未同步：{alt or target}]({url})"
+
+    def html_repl(m):
+        target = m.group(2)
+        url = target if target.startswith(("http://", "https://")) else raw_url(path, target)
+        return m.group(1) + url + m.group(3) if image_ok(url) else m.group(1) + m.group(3)
+
+    return IMG_HTML_SRC.sub(html_repl, IMG_MD.sub(md_repl, text))
+
+
+def normalize_formulas(text):
+    text = BLOCK_FORMULA.sub(lambda m: f"$$\n{m.group(1).strip()}\n$$", text)
+    return INLINE_FORMULA.sub(lambda m: f"${m.group(1).strip()}$", text)
 
 
 def rewrite_links(text, path):
@@ -117,25 +190,19 @@ def rewrite_links(text, path):
 
 
 def transform(md, path):
-    """去掉图片、把仓库内相对链接改成 GitHub 绝对链接，代码块内容不动。"""
-    lines = md.split("\n")
-    out, in_code = [], False
-    for line in lines:
-        stripped = line.lstrip()
-        if stripped.startswith("```") or stripped.startswith("~~~"):
-            in_code = not in_code
-            out.append(line)
+    """图片转成可下载的绝对地址、仓库内相对链接转 GitHub 链接，代码块内容不动。
+
+    注意：不能删空行——Markdown 靠空行分段，删掉会导致表格、标题、代码块全部粘连。
+    """
+    out = []
+    for is_code, text in split_fences(md):
+        if is_code:
+            out.append(text)
             continue
-        if in_code:
-            out.append(line)
-            continue
-        if MANIFEST.get("strip_images"):
-            line = IMG_MD.sub("", line)
-            line = IMG_HTML.sub("", line)
-            if not line.strip():
-                continue
-        line = rewrite_links(line, path)
-        out.append(line)
+        text = rewrite_images(text, path)
+        text = normalize_formulas(text)
+        text = rewrite_links(text, path)
+        out.append(text)
 
     repo = MANIFEST["upstream"]["repo"]
     branch = MANIFEST["upstream"]["branch"]
@@ -279,15 +346,25 @@ class Feishu:
         return created
 
     def write_doc(self, doc_id, data, fresh=False):
-        """两阶段写入：先插顶层块，再把容器块（表格单元格等）的内容补进去。"""
+        """两阶段写入：先插顶层块，再补容器块内容，最后给图片块上传素材。"""
         tree = split_tables(build_tree(data))
+        img_urls = {i["block_id"]: i["image_url"]
+                    for i in data.get("block_id_to_image_urls", []) if i.get("block_id")}
         if not fresh:
             self.clear_doc(doc_id)
         created = self.insert_blocks(doc_id, doc_id, [strip_children(b) for b in tree])
         for src, dst in zip(tree, created):
-            self._fill(doc_id, src, dst)
+            self._after(doc_id, src, dst, img_urls)
 
-    def _fill(self, doc_id, src, dst):
+    def _after(self, doc_id, src, dst, img_urls):
+        if src.get("block_type") == 27:
+            url = img_urls.get(src.get("_src_id"))
+            if url and dst.get("block_id"):
+                self.upload_image(doc_id, dst["block_id"], url)
+            return
+        self._fill(doc_id, src, dst, img_urls)
+
+    def _fill(self, doc_id, src, dst, img_urls):
         src_kids = src.get("children") or []
         if not src_kids or not dst.get("block_id"):
             return
@@ -297,7 +374,7 @@ class Feishu:
             created = self.insert_blocks(doc_id, dst["block_id"],
                                          [strip_children(b) for b in src_kids], index=0)
             for s, d in zip(src_kids, created):
-                self._fill(doc_id, s, d)
+                self._after(doc_id, s, d, img_urls)
             return
         # 表格这类容器：服务端已生成单元格，逐个填内容并清掉占位空块
         for src_child, dst_child in zip(src_kids, dst_kids):
@@ -318,12 +395,43 @@ class Feishu:
                 self.delete_children(doc_id, dst_child["block_id"],
                                      len(grand), len(grand) + placeholders)
             for g_src, g_dst in zip(grand, created):
-                self._fill(doc_id, g_src, g_dst)
+                self._after(doc_id, g_src, g_dst, img_urls)
 
     def patch_text(self, doc_id, block_id, elements):
         self.call("PATCH", f"/docx/v1/documents/{doc_id}/blocks/{block_id}",
                   params={"document_revision_id": -1},
                   json={"update_text_elements": {"elements": elements}})
+
+    def upload_image(self, doc_id, block_id, url):
+        """下载图片 → 以图片块为 parent 上传素材 → replace_image 填回。"""
+        try:
+            r = requests.get(url, timeout=180)
+            if r.status_code != 200:
+                log(f"   ! 图片下载失败 {url[-60:]} ({r.status_code})")
+                return False
+            content = r.content
+            name = requests.utils.unquote(url.rsplit("/", 1)[-1].split("?")[0]) or "image.png"
+            if not self.token or time.time() > self.token_exp:
+                self._refresh()
+            self._throttle()
+            resp = self.session.post(
+                f"{API}/drive/v1/medias/upload_all",
+                headers={"Authorization": "Bearer " + self.token},
+                files={"file": (name, content)},
+                data={"file_name": name, "parent_type": "docx_image",
+                      "parent_node": block_id, "size": str(len(content))},
+                timeout=180)
+            body = resp.json()
+            if body.get("code") != 0:
+                log(f"   ! 图片上传失败 {name}: {body.get('code')} {body.get('msg')}")
+                return False
+            self.call("PATCH", f"/docx/v1/documents/{doc_id}/blocks/{block_id}",
+                      params={"document_revision_id": -1},
+                      json={"replace_image": {"token": body["data"]["file_token"]}})
+            return True
+        except Exception as exc:
+            log(f"   ! 图片异常 {url[-60:]}: {exc}")
+            return False
 
 
 def build_tree(data):
@@ -335,7 +443,7 @@ def build_tree(data):
 
     def build(bid):
         block = dict(by_id[bid])
-        block.pop("block_id", None)
+        block["_src_id"] = block.pop("block_id", "")
         block.pop("parent_id", None)
         block.pop("parent_type", None)
         kids = block.get("children")
@@ -379,6 +487,7 @@ def strip_children(block):
     """插入时不能带 children（表格单元格要由服务端生成），表格只保留 property。"""
     b = dict(block)
     b.pop("children", None)
+    b.pop("_src_id", None)
     if b.get("block_type") == 31:
         b["table"] = {"property": b.get("table", {}).get("property", {})}
     return b
