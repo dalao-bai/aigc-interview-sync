@@ -60,6 +60,6 @@
   "delete_removed": false,
   "images": {
     "enabled": true,
-    "max_mb": 10
+    "max_mb": 50
   }
 }

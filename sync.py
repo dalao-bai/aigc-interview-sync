@@ -227,6 +227,7 @@ class Feishu:
         self._next_slot = 0.0
         self._children = {}   # parent_token -> {title: node}
         self.fresh = set()    # 本次运行新建的节点，文档是空的，不用清
+        self._img_failed = {}  # 上传失败的图片块 -> 原图地址
 
     def _refresh(self):
         r = self.session.post(f"{API}/auth/v3/tenant_access_token/internal",
@@ -355,14 +356,38 @@ class Feishu:
         created = self.insert_blocks(doc_id, doc_id, [strip_children(b) for b in tree])
         for src, dst in zip(tree, created):
             self._after(doc_id, src, dst, img_urls)
+        self._fix_failed_images(doc_id)
 
     def _after(self, doc_id, src, dst, img_urls):
         if src.get("block_type") == 27:
             url = img_urls.get(src.get("_src_id"))
             if url and dst.get("block_id"):
-                self.upload_image(doc_id, dst["block_id"], url)
+                if not self.upload_image(doc_id, dst["block_id"], url):
+                    self._img_failed[dst["block_id"]] = url
             return
         self._fill(doc_id, src, dst, img_urls)
+
+    def _fix_failed_images(self, doc_id):
+        """上传失败的图片块不留空白，换成一行文字链接。"""
+        for block_id, url in list(self._img_failed.items()):
+            try:
+                block = self.call("GET", f"/docx/v1/documents/{doc_id}/blocks/{block_id}").get("block", {})
+                parent = block.get("parent_id") or doc_id
+                kids = self.block_children(doc_id, parent)
+                idx = next((i for i, k in enumerate(kids) if k["block_id"] == block_id), None)
+                if idx is None:
+                    continue
+                self.delete_children(doc_id, parent, idx, idx + 1)
+                self.insert_blocks(doc_id, parent, [{
+                    "block_type": 2,
+                    "text": {"elements": [
+                        {"text_run": {"content": "图片未同步：", "text_element_style": {}}},
+                        {"text_run": {"content": url, "text_element_style": {"link": {"url": url}}}},
+                    ]},
+                }], index=idx)
+            except Exception as exc:
+                log(f"   ! 替换失败图片块出错: {exc}")
+        self._img_failed.clear()
 
     def _fill(self, doc_id, src, dst, img_urls):
         src_kids = src.get("children") or []
