@@ -15,7 +15,9 @@ import os
 import posixpath
 import re
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 
 import requests
@@ -153,6 +155,9 @@ class Feishu:
         self.token = None
         self.token_exp = 0
         self.session = requests.Session()
+        self._lock = threading.Lock()
+        self._children = {}   # parent_token -> {title: node}
+        self.fresh = set()    # 本次运行新建的节点，文档是空的，不用清
 
     def _refresh(self):
         r = self.session.post(f"{API}/auth/v3/tenant_access_token/internal",
@@ -201,21 +206,22 @@ class Feishu:
                 return items
             page = data.get("page_token")
 
-    def ensure_node(self, space_id, parent_token, title, cache):
-        key = (parent_token, title)
-        if key in cache:
-            return cache[key]
-        for node in self.list_nodes(space_id, parent_token):
-            if node.get("title") == title:
-                cache[key] = node
-                return node
-        data = self.call("POST", f"/wiki/v2/spaces/{space_id}/nodes",
-                         json={"obj_type": "docx", "node_type": "origin",
-                               "title": title[:100], "parent_node_token": parent_token})
-        node = data["node"]
-        cache[key] = node
-        log(f"   + 新建节点 {title}")
-        return node
+    def ensure_node(self, space_id, parent_token, title):
+        with self._lock:  # 节点查找/创建串行化，避免并发重复建
+            listing = self._children.get(parent_token)
+            if listing is None:  # 每个父节点只列一次，避免每篇文档都翻一遍
+                listing = {n.get("title"): n for n in self.list_nodes(space_id, parent_token)}
+                self._children[parent_token] = listing
+            node = listing.get(title)
+            if node is None:
+                data = self.call("POST", f"/wiki/v2/spaces/{space_id}/nodes",
+                                 json={"obj_type": "docx", "node_type": "origin",
+                                       "title": title[:100], "parent_node_token": parent_token})
+                node = data["node"]
+                listing[title] = node
+                self.fresh.add(node["node_token"])
+                log(f"   + 新建节点 {title}")
+            return node
 
     # --- 文档内容 ---
 
@@ -257,10 +263,11 @@ class Feishu:
             created.extend(data.get("children", []))
         return created
 
-    def write_doc(self, doc_id, data):
+    def write_doc(self, doc_id, data, fresh=False):
         """两阶段写入：先插顶层块，再把容器块（表格单元格等）的内容补进去。"""
         tree = split_tables(build_tree(data))
-        self.clear_doc(doc_id)
+        if not fresh:
+            self.clear_doc(doc_id)
         created = self.insert_blocks(doc_id, doc_id, [strip_children(b) for b in tree])
         for src, dst in zip(tree, created):
             self._fill(doc_id, src, dst)
@@ -388,46 +395,46 @@ def main():
     space_id = MANIFEST["space_id"]
     fs = Feishu(app_id, app_secret)
 
-    root = fs.ensure_node(space_id, "", MANIFEST["root_title"], {})
+    root = fs.ensure_node(space_id, "", MANIFEST["root_title"])
     log(f"根节点: {root['title']} ({root['node_token']})")
 
     files = select_files(upstream_tree())
-    log(f"上游命中 {len(files)} 个 md")
+    todo = [f for f in files
+            if files_state.get(f["path"], {}).get("sha") != f["sha"]]
+    log(f"上游命中 {len(files)} 个 md，待处理 {len(todo)} 个")
 
-    cache = {}
-    ok = skipped = failed = 0
-    for f in files:
+    workers = int(os.environ.get("SYNC_WORKERS", "4"))
+
+    def process(f):
         path, sha = f["path"], f["sha"]
-        recorded = files_state.get(path)
-        if recorded and recorded.get("sha") == sha:
-            continue
-
-        parts = path.split("/")[:-1]  # 除文件名外的全部目录层级
-        parent = root["node_token"]
-        for depth in range(len(parts)):
-            title = parts[depth]
-            parent = fs.ensure_node(space_id, parent, title, cache)["node_token"]
-
-        node = fs.ensure_node(space_id, parent, node_title(path), cache)
-        doc_id = node["obj_token"]
         try:
-            md = transform(fetch_raw(path), path)
-            data = fs.convert(md)
+            parent = root["node_token"]
+            for title in path.split("/")[:-1]:
+                parent = fs.ensure_node(space_id, parent, title)["node_token"]
+            node = fs.ensure_node(space_id, parent, node_title(path))
+            doc_id = node["obj_token"]
+            data = fs.convert(transform(fetch_raw(path), path))
             total = len(data.get("blocks", []))
             if total > MANIFEST.get("max_blocks_per_doc", 8000):
-                log(f"   ! 跳过 {path}：{total} 个块，超过上限")
-                files_state[path] = {"sha": sha, "skipped": "too_many_blocks"}
-                skipped += 1
-                continue
-            fs.write_doc(doc_id, data)
-            files_state[path] = {"sha": sha, "node_token": node["node_token"], "obj_token": doc_id}
-            ok += 1
-            log(f"   ✓ {path} ({total} 块)")
+                return (path, "skipped", {"sha": sha, "skipped": "too_many_blocks"},
+                        f"! 跳过 {path}：{total} 个块，超过上限")
+            fs.write_doc(doc_id, data, fresh=node["node_token"] in fs.fresh)
+            return (path, "ok",
+                    {"sha": sha, "node_token": node["node_token"], "obj_token": doc_id},
+                    f"✓ {path} ({total} 块)")
         except Exception as exc:  # 单篇失败不中断整体
-            failed += 1
-            log(f"   ✗ {path}: {exc}")
+            return path, "failed", None, f"✗ {path}: {exc}"
 
-        json.dump(state, open(STATE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    ok = skipped = failed = 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for path, status, record, msg in pool.map(process, todo):
+            log("   " + msg)
+            if record:
+                files_state[path] = record
+            ok += status == "ok"
+            skipped += status == "skipped"
+            failed += status == "failed"
+            json.dump(state, open(STATE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
     if MANIFEST.get("delete_removed"):
         alive = {f["path"] for f in files}
