@@ -47,7 +47,12 @@ jobs:
           FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SYNC_ONLY: ${{ github.event.inputs.dirs }}
-        run: python sync.py
+        run: |
+          if [ -n "$SYNC_ONLY" ]; then
+            python sync.py
+          else
+            python run_batches.py
+          fi
 
       - name: Commit state
         run: |
