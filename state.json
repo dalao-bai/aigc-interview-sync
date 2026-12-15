@@ -839,7 +839,7 @@
       "obj_token": "DqPVduzyuojyJrxoMJecyNWHnPc"
     },
     "AIGC图像创作&AI绘画基础/08_AIGC图像生成框架基础.md": {
-      "sha": "b3b6d965629b033fbf480edc2dd38a304e1dea87",
+      "sha": "75dc4b4c18fce7f955ecd520e9542202d6433bdd",
       "imgs": {
         "AIGC图像创作&AI绘画基础/imgs/ADetailer工作流程图.png": "04f56f11924045e5573137d8cd5d21e3b4f1b7f0",
         "AIGC图像创作&AI绘画基础/imgs/Fooocus图标.png": "ac83b1caa037d3e4bc9ecdebb501397f2e39ec26",
@@ -1958,7 +1958,7 @@
       "obj_token": "NfZrdAIk1o8gOwxyKSpcmNRvn4f"
     },
     "AIGC图像创作&AI绘画基础/02_Stable Diffusion&FLUX系列大模型基础.md": {
-      "sha": "882c1d18d1e5bc5b046c41d3cc46ef09be57738e",
+      "sha": "2a7160091cc6cc34819fbf1bba11d19d55ba3c19",
       "imgs": {
         "AIGC图像创作&AI绘画基础/imgs/DDPM_loss.png": "7487d9b1007cf0aca6040d77ce35af535a7633e4",
         "AIGC图像创作&AI绘画基础/imgs/FLUX.1-Blocks贡献MSE分析.png": "3a49db8bdf143102d8de9437a4a5ec777008b64f",
