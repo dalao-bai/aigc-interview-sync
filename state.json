@@ -170,7 +170,7 @@
       "obj_token": "WNzkdZ7KRoPM4Oxd1Z6cWj3FnYe"
     },
     "大厂高频面试题（实时更新）/Knowledge/README.md": {
-      "sha": "d1cffaca91ffda86be945548a1ff5d6472bfa067",
+      "sha": "a551a1d37afe8c55dbdeee3e011c97ddb43d3224",
       "imgs": {},
       "node_token": "EUgowuYwfio6H3kfe9gcyUA0nAe",
       "obj_token": "Mkl4dMtBsoeXNYx8bK7cUHtinah"
@@ -292,7 +292,7 @@
       "obj_token": "CJpjdljXyoH1PNx6AgAcsNByngh"
     },
     "大厂高频面试题（实时更新）/字节跳动高频面试题.md": {
-      "sha": "43a7142460b06d81b1b3539926235635ddbe8e30",
+      "sha": "d95d0b0f292a23775747a323a3e98d5574852c22",
       "imgs": {
         "大厂高频面试题（实时更新）/imgs/01_attention.png": "cd8627558e7c2a0c5c762df49d24a0c5a0c52628",
         "大厂高频面试题（实时更新）/imgs/04_paged_kv.png": "e05cb44c3a2dfbc0751b4a829f2e30ab81fc14d9",
@@ -306,7 +306,10 @@
         "大厂高频面试题（实时更新）/imgs/20_multi_agent.png": "a91d1bcaf7cfeb4982646f5368489a29fdc7a822",
         "大厂高频面试题（实时更新）/imgs/22_computer_use.png": "dd1c3c3759de302dd2a27d6a654c54d2a2949367",
         "大厂高频面试题（实时更新）/imgs/25_mvcc.png": "2265531fd959ab70f07598c59f7ab64af9494247",
-        "大厂高频面试题（实时更新）/imgs/26_message_delivery.png": "1088adfb6d6007df1d67be1199bc9b3fe777aec3"
+        "大厂高频面试题（实时更新）/imgs/26_message_delivery.png": "1088adfb6d6007df1d67be1199bc9b3fe777aec3",
+        "大厂高频面试题（实时更新）/imgs/agent_workflow_execution_contract.png": "fab0ef22443a2cb189cfad1965b44351e7916406",
+        "大厂高频面试题（实时更新）/imgs/api_latency_critical_path.png": "7c599425d6f41ba7701c131a8736d3c6f060fd02",
+        "大厂高频面试题（实时更新）/imgs/binary_tree_positional_width.png": "8c4f3fe1d0fbb1a6392e3d25883eac1b1b551b7b"
       },
       "node_token": "NiXtwQTDGiE4FIka0I7c5N4YnAf",
       "obj_token": "ZzpXdARPXoa9AFxiF6PcivUXnbb"
