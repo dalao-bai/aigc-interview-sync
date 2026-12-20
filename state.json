@@ -170,7 +170,7 @@
       "obj_token": "WNzkdZ7KRoPM4Oxd1Z6cWj3FnYe"
     },
     "大厂高频面试题（实时更新）/Knowledge/README.md": {
-      "sha": "a551a1d37afe8c55dbdeee3e011c97ddb43d3224",
+      "sha": "ac83471a188fcce9c1eee54097d4c4a41bf8c379",
       "imgs": {},
       "node_token": "EUgowuYwfio6H3kfe9gcyUA0nAe",
       "obj_token": "Mkl4dMtBsoeXNYx8bK7cUHtinah"
@@ -467,7 +467,7 @@
       "obj_token": "SbR9d66swo6UqSxAHTDciFY9nAc"
     },
     "大厂高频面试题（实时更新）/百度高频面试题.md": {
-      "sha": "c1cb56cad6502c7fbe0d46aa54ba39e8d7800199",
+      "sha": "d52ba8324698d4438cfe284dc8780c3c5e3f8405",
       "imgs": {
         "大厂高频面试题（实时更新）/imgs/01_attention.png": "cd8627558e7c2a0c5c762df49d24a0c5a0c52628",
         "大厂高频面试题（实时更新）/imgs/02_rope.png": "5b6b339308b8f4a49030d18f7c2e9e671ad9d744",
@@ -481,6 +481,9 @@
         "大厂高频面试题（实时更新）/imgs/17_memory.png": "03a399afe12cd947f3502fb3bbc14a7ce89b8418",
         "大厂高频面试题（实时更新）/imgs/18_tool_layers.png": "52e58a14a506603604ba97d1738686f166ea6517",
         "大厂高频面试题（实时更新）/imgs/19_checkpoint.png": "a3b5c49e7861bdb400e0d36386411ae3b6595f3f",
+        "大厂高频面试题（实时更新）/imgs/ai_infra_pcp.png": "55b6f0cb0a8d9f663f9b34124444c7a38a006445",
+        "大厂高频面试题（实时更新）/imgs/ai_infra_pipeline.png": "fb25bf1540947ce05be690d33ff047f79e6895c7",
+        "大厂高频面试题（实时更新）/imgs/ai_infra_ring.png": "97891052e54d4849a2178494ae2f4547c04eba02",
         "大厂高频面试题（实时更新）/imgs/kuaishou-multimodal-20261126-f4591a47/01_dpo_loop.png": "19d0349c3c27ae3eb192ba2e833398c720437925",
         "大厂高频面试题（实时更新）/imgs/kuaishou-multimodal-20261126-f4591a47/03_multimodal_dataflow.png": "1034e8fcb422ce81a2aed8bd598cf019a6e090b0"
       },
@@ -2043,6 +2046,16 @@
       },
       "node_token": "ZF6hwKzjEiLuEYkGGJvc6bGRnYf",
       "obj_token": "GJoUdE0WuoyHY4x8BR3c7t93nPi"
+    },
+    "大厂高频面试题（实时更新）/虾皮高频面试题.md": {
+      "sha": "e2ea2a06ff6f3c908abd74432a2cba3908f40601",
+      "imgs": {
+        "大厂高频面试题（实时更新）/imgs/shopee_mcp_discovery.png": "6dd1407c9454bb422329e3729c2cd999ec061c52",
+        "大厂高频面试题（实时更新）/imgs/shopee_tool_boundary.png": "9d00dd0c72db338af6ac0baa3819530ea7fd8884",
+        "大厂高频面试题（实时更新）/imgs/shopee_web_pipeline.png": "357f5742f89ca6ada6412ff019bd2fd855190746"
+      },
+      "node_token": "O4aMwlcEVi5s0NkqRl7cLGltnoh",
+      "obj_token": "SsLudryS8orZa4xXtR9cVuLLnch"
     }
   }
 }
