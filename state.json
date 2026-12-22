@@ -170,7 +170,7 @@
       "obj_token": "WNzkdZ7KRoPM4Oxd1Z6cWj3FnYe"
     },
     "大厂高频面试题（实时更新）/Knowledge/README.md": {
-      "sha": "ac83471a188fcce9c1eee54097d4c4a41bf8c379",
+      "sha": "7cdec47a220305c5f998d10fcf2d814f68e11562",
       "imgs": {},
       "node_token": "EUgowuYwfio6H3kfe9gcyUA0nAe",
       "obj_token": "Mkl4dMtBsoeXNYx8bK7cUHtinah"
@@ -241,13 +241,16 @@
       "obj_token": "E3ZhdVROyo8BB1xoI5mcnJNTnrh"
     },
     "大厂高频面试题（实时更新）/京东高频面试题.md": {
-      "sha": "fef56e3eff5d88f156f8233b147524c94547bc1a",
+      "sha": "cac32ba809eac082faf5f1e899f0d8692b5fd17e",
       "imgs": {
         "大厂高频面试题（实时更新）/imgs/01_attention.png": "cd8627558e7c2a0c5c762df49d24a0c5a0c52628",
         "大厂高频面试题（实时更新）/imgs/02_rope.png": "5b6b339308b8f4a49030d18f7c2e9e671ad9d744",
         "大厂高频面试题（实时更新）/imgs/08_lora.png": "a12dca438732b567c24580b48cc39de23a4ef632",
         "大厂高频面试题（实时更新）/imgs/10_grpo.png": "ef48b75c1f0a20217ea1f3c4d70246710db07750",
         "大厂高频面试题（实时更新）/imgs/20_multi_agent.png": "a91d1bcaf7cfeb4982646f5368489a29fdc7a822",
+        "大厂高频面试题（实时更新）/imgs/jd_agent_context.png": "a11ac900bf0d60f6f3cf90293e147e1d81f21c42",
+        "大厂高频面试题（实时更新）/imgs/jd_agent_layers.png": "d7b17c4e20594285ab6a5334e1c08e3a015d176a",
+        "大厂高频面试题（实时更新）/imgs/jd_agent_recovery.png": "94991befd73bfff5657fe9b1c04e0561cab5f985",
         "大厂高频面试题（实时更新）/imgs/kuaishou-multimodal-20261126-f4591a47/03_multimodal_dataflow.png": "1034e8fcb422ce81a2aed8bd598cf019a6e090b0"
       },
       "node_token": "EsjMwL0QVirLLGk9A5hcxmcTnDs",
@@ -2056,6 +2059,16 @@
       },
       "node_token": "O4aMwlcEVi5s0NkqRl7cLGltnoh",
       "obj_token": "SsLudryS8orZa4xXtR9cVuLLnch"
+    },
+    "大厂高频面试题（实时更新）/英伟达高频面试题.md": {
+      "sha": "2e2f032cb60e3a487a3a428b86be7581426b6ba9",
+      "imgs": {
+        "大厂高频面试题（实时更新）/imgs/nvidia_infra_gemm.png": "dc2bc8ea35769a7ed42706872733ed7f1147403b",
+        "大厂高频面试题（实时更新）/imgs/nvidia_infra_hierarchy.png": "4eedd24bf8234c4e2b6e75282b61cd1ee15b33da",
+        "大厂高频面试题（实时更新）/imgs/nvidia_infra_profile.png": "aa73b7b67cab0667a1dc15311e0f46fd22ab61e8"
+      },
+      "node_token": "REiWw3ivPiAXegkMqDlcP3Apn9b",
+      "obj_token": "WuNadbS7noi7HBxTIihcJdvnnac"
     }
   }
 }
