@@ -658,6 +658,14 @@ def main():
     todo = [f for f in files if needs_update(f)]
     log(f"上游命中 {len(files)} 个 md，待处理 {len(todo)} 个")
 
+    # 上游内容暴增时不要硬跑：单次超过上限直接失败退出，避免烧光 Actions 配额
+    max_files = MANIFEST.get("max_files_per_run", 300)
+    if len(todo) > max_files:
+        log(f"!! 待处理 {len(todo)} 篇，超过单次上限 {max_files}，"
+            f"疑似上游目录结构变化或内容暴增，本次不处理。"
+            f"请检查 manifest.json 的 dirs / exclude_globs。")
+        sys.exit(1)
+
     workers = int(os.environ.get("SYNC_WORKERS", "4"))
 
     def process(f):

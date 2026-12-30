@@ -62,5 +62,6 @@
   "images": {
     "enabled": true,
     "max_mb": 50
-  }
+  },
+  "max_files_per_run": 300
 }
