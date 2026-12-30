@@ -27,7 +27,8 @@
   "exclude_globs": [
     "*/imgs/*",
     "*/codes/*",
-    "*/.github/*"
+    "*/.github/*",
+    "数据结构&算法基础/LeetCode/*"
   ],
   "batches": [
     [
