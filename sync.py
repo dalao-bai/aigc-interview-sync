@@ -297,7 +297,7 @@ def transform(md, path):
     now = datetime.now(CST).strftime("%Y-%m-%d %H:%M")
     notice = (f"> 本文自动同步自 [{repo}](https://github.com/{repo}/blob/{branch}/{path})，"
               f"最后同步 {now}。内容由脚本覆盖更新，请勿直接编辑。\n\n")
-    body = re.sub(r"\n{3,}", "\n\n", "\n".join(out))
+    body = re.sub(r"\n{3,}", "\n\n", "\n".join(out)).rstrip("\n")
     return notice + body
 
 
@@ -459,26 +459,29 @@ class Feishu:
     def _fix_failed_images(self, doc_id):
         """上传失败的图片块不留空白，换成一行文字链接。"""
         for block_id, url in list(self._img_failed.items()):
-            try:
-                block = self.call("GET", f"/docx/v1/documents/{doc_id}/blocks/{block_id}").get("block", {})
-                parent = block.get("parent_id") or doc_id
-                kids = self.block_children(doc_id, parent)
-                idx = next((i for i, k in enumerate(kids) if k["block_id"] == block_id), None)
-                if idx is None:
-                    continue
-                self.delete_children(doc_id, parent, idx, idx + 1)
-                elements = [{"text_run": {"content": "图片未同步：", "text_element_style": {}}}]
-                if url:
-                    elements.append({"text_run": {"content": url,
-                                                  "text_element_style": {"link": {"url": url}}}})
-                else:
-                    elements.append({"text_run": {"content": "（源文件里没有这张图）",
-                                                  "text_element_style": {}}})
-                self.insert_blocks(doc_id, parent, [{
-                    "block_type": 2, "text": {"elements": elements},
-                }], index=idx)
-            except Exception as exc:
-                log(f"   ! 替换失败图片块出错: {exc}")
+            for attempt in range(2):  # 偶发超时重试一次
+                try:
+                    block = self.call("GET", f"/docx/v1/documents/{doc_id}/blocks/{block_id}").get("block", {})
+                    parent = block.get("parent_id") or doc_id
+                    kids = self.block_children(doc_id, parent)
+                    idx = next((i for i, k in enumerate(kids) if k["block_id"] == block_id), None)
+                    if idx is None:
+                        break
+                    self.delete_children(doc_id, parent, idx, idx + 1)
+                    elements = [{"text_run": {"content": "图片未同步：", "text_element_style": {}}}]
+                    if url:
+                        elements.append({"text_run": {"content": url,
+                                                      "text_element_style": {"link": {"url": url}}}})
+                    else:
+                        elements.append({"text_run": {"content": "（源文件里没有这张图）",
+                                                      "text_element_style": {}}})
+                    self.insert_blocks(doc_id, parent, [{
+                        "block_type": 2, "text": {"elements": elements},
+                    }], index=idx)
+                    break
+                except Exception as exc:
+                    log(f"   ! 替换失败图片块出错（第 {attempt + 1} 次）: {exc}")
+                    time.sleep(2)
         self._img_failed.clear()
 
     def _fill(self, doc_id, src, dst, img_urls):
