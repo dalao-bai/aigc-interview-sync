@@ -2090,6 +2090,80 @@
       },
       "node_token": "EWfBwf69Kiz7gekteI5cEG8Sn8b",
       "obj_token": "H71QdscYboHPFIxUM9JcDXqonLe"
+    },
+    "模型部署基础/6.1推理部署综述.md": {
+      "sha": "ad69667fd1d1563c34e5101c25b4b40bd6b75b9f",
+      "imgs": {
+        "模型部署基础/imgs/bottleneck-flow.png": "24772457d67bba058c68c911c3347d4ee11e1070",
+        "模型部署基础/imgs/deployment-pipeline.png": "d8c4167dde1e6336b07c4f7f0e1ff1ef977c31ac",
+        "模型部署基础/imgs/distillation.png": "13b2178702a1a9002cb46d3ab729cc013f7e507d",
+        "模型部署基础/imgs/infer-framework.png": "28bf9bda163ff803f56804f97966b3578494e41f",
+        "模型部署基础/imgs/infer-modules.png": "fa8ba8ba75cf1a5290073d9afeabb45e93eab417",
+        "模型部署基础/imgs/kv-cache-management.png": "3443021cfc175917a199282ff78c58a36b281225",
+        "模型部署基础/imgs/latency-distribution.png": "60879e37f53bb463bf782b232d3b0ac9e07f9b24",
+        "模型部署基础/imgs/llm-memory-breakdown.png": "6790d9607ac094499db6d722bcf9e3fc75914e97",
+        "模型部署基础/imgs/model-compilation.png": "f3ea3ea08c38f56324e036544e737d8a08c90d52",
+        "模型部署基础/imgs/model-compression.png": "3034f8299377b70fb8f1ebfa9fcce88f2b0de693",
+        "模型部署基础/imgs/operator-fusion.png": "b6d7a2006474a6a11dfa48bfdd30a9e4371657e4",
+        "模型部署基础/imgs/performance-optimization.png": "e9fe235f8f6f077829e64363904fead485f7a38d",
+        "模型部署基础/imgs/quantization-mapping.png": "efdd11f028e2c1ae15a6295e2355b276a04ee61a",
+        "模型部署基础/imgs/service-architecture.png": "8bed92be2188672c1431fbe0ad2903f65b5369e0"
+      },
+      "node_token": "VfqIwxNgKiSfAZkrRgWcKS8bnDg",
+      "obj_token": "RceHd7ml1oGKK9xIc5IcUVoEnEb"
+    },
+    "模型部署基础/6.2传统模型部署：ONNX与TensorRT.md": {
+      "sha": "aefbd43eb0221b8c0424f52327d29db9d3437398",
+      "imgs": {
+        "模型部署基础/imgs/four-ir-comparison.png": "0eccbddf1914c19af3781181e3ed77f0d370325b",
+        "模型部署基础/imgs/onnx-internal-structure.png": "cf46df29df7201892224ffaf9ca682f6d8e4e3e6",
+        "模型部署基础/imgs/onnx-runtime-ep-architecture.png": "da0096be26524b2ced67af2a717d4be1b322f8db",
+        "模型部署基础/imgs/operator-fusion-comparison.png": "2d7160b604ab5dcd8333b0a2599d4785fddb469b",
+        "模型部署基础/imgs/tensorrt-build-runtime-pipeline.png": "514fb3d54e09937bd4caa654d63ccbf49e426a6a",
+        "模型部署基础/imgs/tensorrt-optimization-profile.png": "3f70ad497fe1031b4e3a8cdaf8ffb7e91770e8f8",
+        "模型部署基础/imgs/triton-dynamic-batching-timeline.png": "6595bfdccc7f7e63ce6ae4c6c0a9727343223693",
+        "模型部署基础/imgs/triton-repo-to-gpu-mapping.png": "8804317f84d656147a61dbd447d4f3e7e070919b"
+      },
+      "node_token": "Y9WMwc2DaisoYxk8rI9cDzm4nLe",
+      "obj_token": "USqEdyAPwojkBJxvkeocmCWFnQb"
+    },
+    "模型部署基础/6.3大模型部署技术.md": {
+      "sha": "d50aad792c7660ae4e8db82d8ef8f88cf3d3f98a",
+      "imgs": {
+        "模型部署基础/imgs/awq-activation-aware.png": "6fda90fbd08692c731100bccae4345f60df8ea23",
+        "模型部署基础/imgs/continuous-batching.png": "fdf74a157427b829c2ce0e6d90304fc1e5716e94",
+        "模型部署基础/imgs/dp-tp-pp.png": "3ef99214afa11017f09fbf40ffec3c1252c3f0bb",
+        "模型部署基础/imgs/eager-vs-cuda-graph.png": "a5442043a9e6c918f28bd88205975121f6d4032b",
+        "模型部署基础/imgs/flash-attention.png": "1e576e887880b0e50e0158a327de4bfbc9cb02f9",
+        "模型部署基础/imgs/mha-mqa-gqa.png": "246d85415ab942c8c415a69228b6c2eacd263889",
+        "模型部署基础/imgs/oom-troubleshooting.png": "759ee07f2e866d33814ced870b5fb7e2d617ac05",
+        "模型部署基础/imgs/pagedattention.png": "ef51703f2a3a9c85c6ff58601d29701a91c1f7a1",
+        "模型部署基础/imgs/pd-disaggregation-current.png": "f470f4e9b1d6f56fb605308f8cbd3054ae6fb43b",
+        "模型部署基础/imgs/prefix-caching-vs-radixattention-v2.png": "31e9da26a6a3a518d0309b9eb1aa0b8af83bcc3e",
+        "模型部署基础/imgs/sglang-overlap-scheduler.png": "b6e1c136e7cc9d9badc3d03be4a0d2a87d6a3fa4",
+        "模型部署基础/imgs/speculative-decoding.png": "9924873f80113aca8e7dae678952db56a2d71b3c",
+        "模型部署基础/imgs/vllm-current-architecture.png": "9093433f6d4cca24e21e62b7666bf9e21787b6fc"
+      },
+      "node_token": "E4E8wypeWi1fbckXzKbceZUVnoh",
+      "obj_token": "VTUQd9fTGo5TqPxnQpWc0tG8npd"
+    },
+    "模型部署基础/6.4性能分析与调优工具.md": {
+      "sha": "610f517247bfda064d479395215265a15d7b0062",
+      "imgs": {
+        "模型部署基础/imgs/cuda-graph-compare.png": "25a9c4b1e49ea5925b4c4ef95213022a7f8365fb",
+        "模型部署基础/imgs/nsys-sync-timeline.png": "0549bffcae31c6f385d0b53384f0187cf0301741",
+        "模型部署基础/imgs/pahov-loop.png": "06512c9a81c8ad34bbbc56816fd852289cba9c2e",
+        "模型部署基础/imgs/pipeline-overlap.png": "9d492e57e1ca7a2ebf858fb2b15883b674111796",
+        "模型部署基础/imgs/profiling-tool-layers.png": "9e1502e8d760093a057e9e5aaeb63c93a47f64f6"
+      },
+      "node_token": "VEZgwA5MSiIFHjkbRT7cUCG5nZc",
+      "obj_token": "GMhjdO8FVoJcb6x7rjncYvVLnyH"
+    },
+    "模型部署基础/README.md": {
+      "sha": "e9129cb1f6d853df1ce75069adadf1230e6f88d4",
+      "imgs": {},
+      "node_token": "ClekwDQzxi1ZVSkocsfcIOuIn9e",
+      "obj_token": "SMwydt9MKobLRKxTL1icrqc7nwg"
     }
   }
 }
